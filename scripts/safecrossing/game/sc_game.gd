@@ -448,9 +448,10 @@ func _read_active_input() -> bool:
 	if mech.name == "PINCH":
 		var rom := mech.old_rom as PinchROM
 		if rom == null:
-			return HCcomm.button_7 == 0 or HCcomm.button_6 == 0
+			return HCcomm.button_7 == 0 or HCcomm.button_6 == 0 or HCcomm.button_8 == 0
 		return (rom.pinch1_done and HCcomm.button_7 == 0) or \
-			   (rom.pinch2_done and HCcomm.button_6 == 0)
+			   (rom.pinch2_done and HCcomm.button_6 == 0) or \
+			   (rom.pinch3_done and HCcomm.button_8 == 0)
 	if mech.name == "BUTTONS":
 		return HCcomm.button_1==0 or HCcomm.button_2==0 or HCcomm.button_3==0 \
 			   or HCcomm.button_4==0 or HCcomm.button_5==0
@@ -458,17 +459,12 @@ func _read_active_input() -> bool:
 
 
 func _show_game_over_screen() -> void:
-	print("📊 GAME OVER SCREEN:")
-	print("  Score: %d" % _player_score)
-	print("  Crossings: %d/%d successful" % [_trial_successes, _trial_targets])
-	var success_rate = (_trial_successes / float(_trial_targets) * 100.0) if _trial_targets > 0 else 0.0
-	print("  Success Rate: %.1f%%" % success_rate)
 	var _expected_sc: int = Appdata.selected_game.expected_targets if Appdata.selected_game != null else 0
-	var _card := Appdata.show_achievement(_player_score, _trial_successes, _expected_sc)
-	_card.finished.connect(func():
-		if ui and ui.has_method("show_game_over"):
-			ui.show_game_over(_player_score, _trial_targets, _trial_successes, _trial_failures)
-	)
+	print("📊 GAME OVER: score=%d success=%d/%d(expected=%d) fail=%d" % [
+		_player_score, _trial_successes, _trial_targets, _expected_sc, _trial_failures])
+	Appdata.show_achievement(_player_score, _trial_successes, _expected_sc)
+	if ui and ui.has_method("show_game_over"):
+		ui.show_game_over(_player_score, _expected_sc, _trial_successes, _trial_failures)
 
 
 func resume_game() -> void:

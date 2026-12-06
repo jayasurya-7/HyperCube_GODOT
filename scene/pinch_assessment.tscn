@@ -138,6 +138,19 @@ corner_radius_bottom_left = 12
 shadow_color = Color(0, 0.42745098, 0.4392157, 0.8117647)
 shadow_size = 7
 
+[sub_resource type="StyleBoxFlat" id="SF_card3"]
+bg_color = Color(0.08, 0.08, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.18, 0.18, 0.5)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1dyfe"]
 bg_color = Color(0, 0, 0, 1)
 border_width_left = 1
@@ -284,9 +297,9 @@ vertical_alignment = 1
 
 [node name="card_pinch1" type="Panel" parent="." unique_id=1092781948]
 layout_mode = 0
-offset_left = 257.0
+offset_left = 105.0
 offset_top = 143.0
-offset_right = 757.0
+offset_right = 605.0
 offset_bottom = 373.0
 theme_override_styles/panel = SubResource("SF_card1")
 
@@ -395,10 +408,10 @@ text = "Continue"
 
 [node name="card_pinch2" type="Panel" parent="." unique_id=1644638672]
 layout_mode = 0
-offset_left = 1181.0
-offset_top = 150.0
-offset_right = 1681.0
-offset_bottom = 380.0
+offset_left = 710.0
+offset_top = 143.0
+offset_right = 1210.0
+offset_bottom = 373.0
 theme_override_styles/panel = SubResource("SF_card2")
 
 [node name="phase_name" type="Label" parent="card_pinch2" unique_id=453013763]
@@ -491,6 +504,117 @@ theme_override_styles/hover = SubResource("SF_incap_h")
 text = "Incapable"
 
 [node name="continue_btn" type="Button" parent="card_pinch2" unique_id=403347903]
+visible = false
+layout_mode = 0
+offset_left = 263.0
+offset_top = 168.0
+offset_right = 488.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(0.2, 1, 0.45, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("SF_cont_n")
+theme_override_styles/pressed = SubResource("SF_cont_p")
+theme_override_styles/hover = SubResource("SF_cont_h")
+text = "Continue"
+
+[node name="card_pinch3" type="Panel" parent="." unique_id=1644638673]
+layout_mode = 0
+offset_left = 1315.0
+offset_top = 143.0
+offset_right = 1815.0
+offset_bottom = 373.0
+theme_override_styles/panel = SubResource("SF_card3")
+
+[node name="phase_name" type="Label" parent="card_pinch3" unique_id=1644638674]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 12.0
+offset_right = 420.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0.58, 0.62, 0.67, 1)
+theme_override_fonts/font = ExtResource("3_yihel")
+theme_override_font_sizes/font_size = 44
+text = "PINCH 3"
+vertical_alignment = 1
+
+[node name="check_lbl" type="Label" parent="card_pinch3" unique_id=1644638675]
+visible = false
+layout_mode = 0
+offset_left = 435.0
+offset_top = 10.0
+offset_right = 490.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0.2, 1, 0.45, 1)
+theme_override_font_sizes/font_size = 48
+text = "✓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="step_lbl" type="Label" parent="card_pinch3" unique_id=1644638676]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 78.0
+offset_right = 260.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 24
+text = "STEP 1"
+vertical_alignment = 1
+
+[node name="timer_lbl" type="Label" parent="card_pinch3" unique_id=1644638677]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 78.0
+offset_right = 485.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.55, 0.55, 0.55, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="progress_bg" type="ColorRect" parent="card_pinch3" unique_id=1644638678]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 118.0
+offset_right = 485.0
+offset_bottom = 136.0
+color = Color(0.14, 0.14, 0.14, 1)
+
+[node name="progress_fill" type="ColorRect" parent="card_pinch3/progress_bg" unique_id=1644638679]
+layout_mode = 0
+offset_bottom = 18.0
+color = Color(1.0, 0.6, 0.0, 1)
+
+[node name="step_seg_a" type="ColorRect" parent="card_pinch3" unique_id=1644638680]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 143.0
+offset_right = 240.0
+offset_bottom = 156.0
+color = Color(0.15, 0.15, 0.15, 1)
+
+[node name="step_seg_b" type="ColorRect" parent="card_pinch3" unique_id=1644638681]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 143.0
+offset_right = 485.0
+offset_bottom = 156.0
+color = Color(0.15, 0.15, 0.15, 1)
+
+[node name="incapable_btn" type="Button" parent="card_pinch3" unique_id=1644638682]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 168.0
+offset_right = 237.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("SF_incap_n")
+theme_override_styles/pressed = SubResource("SF_incap_p")
+theme_override_styles/hover = SubResource("SF_incap_h")
+text = "Incapable"
+
+[node name="continue_btn" type="Button" parent="card_pinch3" unique_id=1644638683]
 visible = false
 layout_mode = 0
 offset_left = 263.0

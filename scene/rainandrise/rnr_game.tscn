@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cn668kccj0k6y" path="res://assets/ui/Button08.png" id="9_btn08"]
 [ext_resource type="Texture2D" uid="uid://c2kvtt4ccy8at" path="res://assets/ui/Btn_V01.png" id="10_btnv01"]
 [ext_resource type="Texture2D" uid="uid://daqibh5tqjbfl" path="res://assets/ui/Btn_V05.png" id="11_btnv05"]
+[ext_resource type="FontFile" uid="uid://cidseyt05ji0v" path="res://assets/fonts/CSBolgery-Regular_demo.otf" id="11_n88yj"]
+[ext_resource type="FontFile" uid="uid://4jbflt44jpp6" path="res://assets/fonts/Grandstander-VariableFont_wght.ttf" id="12_6ikg4"]
 [ext_resource type="Texture2D" uid="uid://cui1ajpmfoeo8" path="res://assets/ui/Btn_V03.png" id="12_btnv03"]
 [ext_resource type="Texture2D" uid="uid://dcvu4oconjgk2" path="res://assets/ui/Btn_V04.png" id="13_btnv04"]
 [ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="14_font"]
@@ -21,16 +23,16 @@ texture = ExtResource("12_btnv03")
 [sub_resource type="StyleBoxTexture" id="RNR_ExitHover"]
 texture = ExtResource("13_btnv04")
 
-[sub_resource type="StyleBoxTexture" id="RNR_PlayNormal"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3lyta"]
 texture = ExtResource("8_btn13")
 
-[sub_resource type="StyleBoxTexture" id="RNR_PlayHover"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t3kfn"]
 texture = ExtResource("9_btn08")
 
-[sub_resource type="StyleBoxTexture" id="RNR_MenuNormal"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u0qm7"]
 texture = ExtResource("10_btnv01")
 
-[sub_resource type="StyleBoxTexture" id="RNR_MenuHover"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_opl34"]
 texture = ExtResource("11_btnv05")
 
 [node name="RNRGame" type="Node2D" unique_id=500000001]
@@ -195,67 +197,158 @@ text = "Press SPACEBAR to Start"
 horizontal_alignment = 1
 
 [node name="GameOverBoard" type="TextureRect" parent="RNRUI/Control" unique_id=500000022]
-visible = false
 layout_mode = 0
 offset_left = 580.0
 offset_top = 185.0
 offset_right = 1340.0
-offset_bottom = 900.0
+offset_bottom = 964.0
 texture = ExtResource("7_goboard")
 expand_mode = 1
 
-[node name="ContentVBox" type="VBoxContainer" parent="RNRUI/Control/GameOverBoard" unique_id=500000023]
+[node name="ContentVBox" type="VBoxContainer" parent="RNRUI/Control/GameOverBoard" unique_id=1159047971]
+layout_direction = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 80.0
-offset_top = 60.0
-offset_right = -80.0
-offset_bottom = -60.0
+offset_left = 134.0
+offset_top = 32.0
+offset_right = -131.0
+offset_bottom = -49.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 26
+theme_override_constants/separation = 30
 alignment = 1
 
-[node name="GameOverLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=500000024]
+[node name="GameOverLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=1165700685]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
-theme_override_font_sizes/font_size = 68
+theme_override_fonts/font = ExtResource("11_n88yj")
+theme_override_font_sizes/font_size = 86
 text = "GAME OVER!"
 horizontal_alignment = 1
 
-[node name="ResultsLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=500000025]
+[node name="PctLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=105866599]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("14_font")
+theme_override_font_sizes/font_size = 88
+text = "0%"
+horizontal_alignment = 1
+
+[node name="Stat1HBox" type="HBoxContainer" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=285395658]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox/Stat1HBox" unique_id=492657276]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("12_6ikg4")
+theme_override_font_sizes/font_size = 39
+text = "Seeds Watered"
+
+[node name="ValueLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox/Stat1HBox" unique_id=13140115]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0  /  0"
+horizontal_alignment = 2
+
+[node name="Stat2HBox" type="HBoxContainer" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=1820548365]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox/Stat2HBox" unique_id=1058629923]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("12_6ikg4")
+theme_override_font_sizes/font_size = 39
+text = "Score"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox/Stat2HBox" unique_id=298290069]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Stat3HBox" type="HBoxContainer" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=215323699]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox/Stat3HBox" unique_id=1235015331]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("12_6ikg4")
+theme_override_font_sizes/font_size = 39
+text = "Seeds Spawned"
+
+[node name="ValueLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox/Stat3HBox" unique_id=1664074373]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+
+[node name="ResultsLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=193212706]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05, 0.05, 0.05, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "Score: 0"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="RestartButton" type="Button" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=500000026]
-custom_minimum_size = Vector2(320, 72)
+[node name="BtnHBox" type="HBoxContainer" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=359709653]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="RNRUI/Control/GameOverBoard/ContentVBox/BtnHBox" unique_id=1219817901]
+custom_minimum_size = Vector2(210, 56)
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("RNR_PlayNormal")
-theme_override_styles/pressed = SubResource("RNR_PlayNormal")
-theme_override_styles/hover = SubResource("RNR_PlayHover")
-text = "Play Again"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_3lyta")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3lyta")
+theme_override_styles/hover = SubResource("StyleBoxTexture_t3kfn")
+text = "▶  Play Again"
 
-[node name="MenuButton" type="Button" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=500000027]
-custom_minimum_size = Vector2(320, 72)
+[node name="MenuButton" type="Button" parent="RNRUI/Control/GameOverBoard/ContentVBox/BtnHBox" unique_id=1749448741]
+custom_minimum_size = Vector2(210, 56)
 layout_mode = 2
-size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("RNR_MenuNormal")
-theme_override_styles/pressed = SubResource("RNR_MenuNormal")
-theme_override_styles/hover = SubResource("RNR_MenuHover")
-text = "Back to Menu"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_u0qm7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u0qm7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_opl34")
+text = "⬅  Menu"
+
+[node name="UnlockLabel" type="Label" parent="RNRUI/Control/GameOverBoard/ContentVBox" unique_id=1507112406]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="SuccessPopup" type="Control" parent="RNRUI" unique_id=500000028]
 visible = false

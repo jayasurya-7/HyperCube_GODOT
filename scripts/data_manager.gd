@@ -1,9 +1,9 @@
 extends Node
 class_name DataStructure
 
-const CONFIG_HEADER = ["DateTime", "HospitalID", "Name", "Age", "Location", "AffectedLimb","PinchGrasp1", "PinchGrasp2", "Buttons"]
+const CONFIG_HEADER = ["DateTime", "HospitalID", "Name", "Age", "Location", "AffectedLimb"]
 const SESSION_HEADER = ["SessionNumber", "DateTime", "TrialNumberDay", "TrialNumberSession", "TrialStartTime", "TrialStopTime", "Mechanism", "GameName", "GameParameter", "GameDuration", "SuccessRate", "CurrentTargets", "CurrentHits", "CurrentMisses", "CumulativeTargets", "CumulativeHits", "CumulativeMisses", "RawDataFileName", "ExpectedTarget"]
-const RAW_HEADER = ["Force1", "Force2", "Angle1", "Angle2", "Angle3", "Angle4", "Distance1", "Distance2", "Button1", "Button2", "Button3", "Button4", "Button5", "Button6", "Button7", "GameState", "PlayerX", "PlayerY", "TargetX", "TargetY"]
+const RAW_HEADER = ["DeviceRunTime", "Force1", "Force2", "Angle1", "Angle2", "Angle3", "Angle4", "Distance1", "Distance2", "Button1", "Button2", "Button3", "Button4", "Button5", "Button6", "Button7", "Button8", "GameState", "PlayerX", "PlayerY", "TargetX", "TargetY"]
 
 func get_formatted_datetime() -> String:
 	var dt = Time.get_datetime_dict_from_system()
@@ -116,7 +116,7 @@ func load_config(hospital_id: String) -> Dictionary:
 	return config_data
 
 func get_raw_filename(session: int, trial: int, movement: String, game: String) -> String:
-	return "raw-s%02d-t%03d-%s-%s-%s.csv" % [session, trial, game.to_lower(), movement.to_lower()]
+	return "raw-s%02d-t%03d-%s-%s.csv" % [session, trial, game.to_lower(), movement.to_lower()]
 
 func get_rom_file_path(mechanism: String) -> String:
 	if Appdata.user_data.hospital_id == "":
@@ -186,20 +186,74 @@ func load_csv(filepath: String) -> Array:
 	return data
 
 
-## Returns {normal_count, avg_achievement, unlocked} for the given mechanism.
-## unlocked = True when the user has completed 3+ normal trials with avg SuccessRate >= 50%.
+## Parse "DD-MM-YYYY HH:MM:SS" → unix seconds for comparison.
+func _parse_datetime_to_unix(dt_str: String) -> int:
+	var parts := dt_str.strip_edges().split(" ")
+	if parts.size() != 2:
+		return 0
+	var d := parts[0].split("-")
+	var t := parts[1].split(":")
+	if d.size() != 3 or t.size() != 3:
+		return 0
+	return Time.get_unix_time_from_datetime_dict({
+		"day": int(d[0]), "month": int(d[1]), "year": int(d[2]),
+		"hour": int(t[0]), "minute": int(t[1]), "second": int(t[2])
+	})
+
+
+## Returns training status for the first 3 normal trials after the most recent assessment.
+## unlock rule: trials 1+2 both >50%  →  unlock after trial 2.
+##              2 of first 3 >50%     →  unlock after trial 3.
+##              3 trials done, <2 above 50% → permanently failed (normal-only).
+## Keys: trial_count, trial_rates (Array[float]), n_above_50, unlocked, failed.
 func get_mechanism_training_status(hospital_id: String, mechanism_name: String) -> Dictionary:
-	var path := get_user_path(hospital_id) + "sessions/sessions.csv"
-	var rows  := load_csv(path)
-	var normal_count := 0
-	var total_rate   := 0.0
+	# Find the datetime of the most recent assessment from the ROM file.
+	var rom_path := get_user_path(hospital_id) + "rom/" \
+		+ mechanism_name.to_lower().replace(" ", "_") + "_rom.csv"
+	var last_assessment_unix := 0
+	if FileAccess.file_exists(rom_path):
+		var rom_rows := load_csv(rom_path)
+		if not rom_rows.is_empty():
+			last_assessment_unix = _parse_datetime_to_unix(rom_rows[-1].get("DateTime", ""))
+
+	# Collect the first 3 normal-difficulty trials that occurred after the assessment.
+	var sessions_path := get_user_path(hospital_id) + "sessions/sessions.csv"
+	var rows          := load_csv(sessions_path)
+	var trial_rates: Array = []
+
 	for row: Dictionary in rows:
-		if row.get("Mechanism", "") == mechanism_name and row.get("GameParameter", "").begins_with("N|"):
-			normal_count += 1
-			total_rate   += float(row.get("SuccessRate", "0"))
-	var avg := (total_rate / float(normal_count)) if normal_count > 0 else 0.0
+		if trial_rates.size() >= 3:
+			break
+		if row.get("Mechanism", "") != mechanism_name:
+			continue
+		if not row.get("GameParameter", "").begins_with("N|"):
+			continue
+		if last_assessment_unix > 0:
+			var t := _parse_datetime_to_unix(row.get("TrialStartTime", ""))
+			if t <= last_assessment_unix:
+				continue
+		trial_rates.append(float(row.get("SuccessRate", "0")))
+
+	var count    := trial_rates.size()
+	var n_above  := 0
+	for r: float in trial_rates:
+		if r > 50.0:
+			n_above += 1
+
+	var unlocked := false
+	var failed   := false
+	if count >= 2 and trial_rates[0] > 50.0 and trial_rates[1] > 50.0:
+		unlocked = true
+	elif count >= 3:
+		if n_above >= 2:
+			unlocked = true
+		else:
+			failed = true
+
 	return {
-		"normal_count": normal_count,
-		"avg_achievement": avg,
-		"unlocked": normal_count >= 3 and avg >= 50.0
+		"trial_count": count,
+		"trial_rates": trial_rates,
+		"n_above_50":  n_above,
+		"unlocked":    unlocked,
+		"failed":      failed,
 	}

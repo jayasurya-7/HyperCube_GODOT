@@ -542,6 +542,12 @@ func _on_save_pressed() -> void:
 		push_error("ButtonsAssessment: ROM write failed")
 		return
 
+	# Reload old_rom from the file just written so games read the correct
+	# button flags without requiring the user to re-select the mechanism.
+	var old_buttons := mech.old_rom as ButtonsROM
+	if old_buttons != null:
+		old_buttons.load_file()
+
 	if _hint_lbl:
 		_hint_lbl.text = "✓  SAVED"
 		_hint_lbl.add_theme_color_override("font_color", Color(0.2, 1.0, 0.45))

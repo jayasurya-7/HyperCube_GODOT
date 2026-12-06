@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://bmwg8y55461y8" path="res://assets/ui/Button13.png" id="5_btn13"]
 [ext_resource type="Texture2D" uid="uid://cn668kccj0k6y" path="res://assets/ui/Button08.png" id="6_btn08"]
 [ext_resource type="Texture2D" uid="uid://c2kvtt4ccy8at" path="res://assets/ui/Btn_V01.png" id="7_btnv01"]
+[ext_resource type="FontFile" uid="uid://cidseyt05ji0v" path="res://assets/fonts/CSBolgery-Regular_demo.otf" id="7_n0dr2"]
+[ext_resource type="FontFile" uid="uid://4jbflt44jpp6" path="res://assets/fonts/Grandstander-VariableFont_wght.ttf" id="8_3hf72"]
 [ext_resource type="Texture2D" uid="uid://daqibh5tqjbfl" path="res://assets/ui/Btn_V05.png" id="8_btnv05"]
 [ext_resource type="Texture2D" uid="uid://cui1ajpmfoeo8" path="res://assets/ui/Btn_V03.png" id="9_btnv03"]
 [ext_resource type="Texture2D" uid="uid://dcvu4oconjgk2" path="res://assets/ui/Btn_V04.png" id="10_btnv04"]
@@ -17,16 +19,16 @@ texture = ExtResource("9_btnv03")
 [sub_resource type="StyleBoxTexture" id="ExitBtnHover"]
 texture = ExtResource("10_btnv04")
 
-[sub_resource type="StyleBoxTexture" id="PlayBtnNormal"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dasej"]
 texture = ExtResource("5_btn13")
 
-[sub_resource type="StyleBoxTexture" id="PlayBtnHover"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ai474"]
 texture = ExtResource("6_btn08")
 
-[sub_resource type="StyleBoxTexture" id="MenuBtnNormal"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ndb0x"]
 texture = ExtResource("7_btnv01")
 
-[sub_resource type="StyleBoxTexture" id="MenuBtnHover"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l1yq3"]
 texture = ExtResource("8_btnv05")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0533y"]
@@ -169,69 +171,154 @@ visible = false
 offset_left = 581.0
 offset_top = 183.0
 offset_right = 1263.0
-offset_bottom = 910.0
+offset_bottom = 968.0
 texture = ExtResource("3_gameoverboard")
 expand_mode = 1
 
-[node name="ContentVBox" type="VBoxContainer" parent="GameOverBoard" unique_id=300000011]
+[node name="ContentVBox" type="VBoxContainer" parent="GameOverBoard" unique_id=911227648]
+layout_direction = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 80.0
-offset_top = 60.0
-offset_right = -80.0
-offset_bottom = -60.0
+offset_left = 134.0
+offset_top = 32.0
+offset_right = -131.0
+offset_bottom = -49.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 28
+theme_override_constants/separation = 30
 alignment = 1
 
-[node name="GameOverLabel" type="Label" parent="GameOverBoard/ContentVBox" unique_id=300000012]
+[node name="GameOverLabel" type="Label" parent="GameOverBoard/ContentVBox" unique_id=1016761839]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
-theme_override_font_sizes/font_size = 72
+theme_override_fonts/font = ExtResource("7_n0dr2")
+theme_override_font_sizes/font_size = 86
 text = "GAME OVER!"
 horizontal_alignment = 1
 
-[node name="FinalScoreLabel" type="Label" parent="GameOverBoard/ContentVBox" unique_id=300000013]
+[node name="PctLabel" type="Label" parent="GameOverBoard/ContentVBox" unique_id=1445783834]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_tiltneon")
+theme_override_font_sizes/font_size = 88
+text = "0%"
+horizontal_alignment = 1
+
+[node name="Stat1HBox" type="HBoxContainer" parent="GameOverBoard/ContentVBox" unique_id=85909185]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="GameOverBoard/ContentVBox/Stat1HBox" unique_id=1885537734]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 34
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("8_3hf72")
+theme_override_font_sizes/font_size = 39
+text = "Crossings"
+
+[node name="ValueLabel" type="Label" parent="GameOverBoard/ContentVBox/Stat1HBox" unique_id=812617017]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0  /  0"
+horizontal_alignment = 2
+
+[node name="Stat2HBox" type="HBoxContainer" parent="GameOverBoard/ContentVBox" unique_id=1082496132]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="GameOverBoard/ContentVBox/Stat2HBox" unique_id=994547631]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("8_3hf72")
+theme_override_font_sizes/font_size = 39
+text = "Score"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="GameOverBoard/ContentVBox/Stat2HBox" unique_id=1552946887]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Stat3HBox" type="HBoxContainer" parent="GameOverBoard/ContentVBox" unique_id=1147871213]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="GameOverBoard/ContentVBox/Stat3HBox" unique_id=1112660576]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("8_3hf72")
+theme_override_font_sizes/font_size = 39
+text = "Total Attempts"
+
+[node name="ValueLabel" type="Label" parent="GameOverBoard/ContentVBox/Stat3HBox" unique_id=607300246]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+
+[node name="ResultsLabel" type="Label" parent="GameOverBoard/ContentVBox" unique_id=1539043681]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_font_sizes/font_size = 32
 text = "Score: 0"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="FinalDistanceLabel" type="Label" parent="GameOverBoard/ContentVBox" unique_id=300000014]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.2, 0.2, 0.2, 1)
-theme_override_font_sizes/font_size = 26
-text = "Distance: 0m"
-horizontal_alignment = 1
-
-[node name="RestartButton" type="Button" parent="GameOverBoard/ContentVBox" unique_id=300000015]
-custom_minimum_size = Vector2(340, 75)
+[node name="BtnHBox" type="HBoxContainer" parent="GameOverBoard/ContentVBox" unique_id=1057531583]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverBoard/ContentVBox/BtnHBox" unique_id=920871650]
+custom_minimum_size = Vector2(210, 56)
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("PlayBtnNormal")
-theme_override_styles/pressed = SubResource("PlayBtnNormal")
-theme_override_styles/hover = SubResource("PlayBtnHover")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_dasej")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_dasej")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ai474")
 text = "▶  Play Again"
 
-[node name="MenuButton" type="Button" parent="GameOverBoard/ContentVBox" unique_id=300000016]
-custom_minimum_size = Vector2(340, 75)
+[node name="MenuButton" type="Button" parent="GameOverBoard/ContentVBox/BtnHBox" unique_id=2086777089]
+custom_minimum_size = Vector2(210, 56)
 layout_mode = 2
-size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("MenuBtnNormal")
-theme_override_styles/pressed = SubResource("MenuBtnNormal")
-theme_override_styles/hover = SubResource("MenuBtnHover")
-text = "Back to Menu"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_ndb0x")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ndb0x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_l1yq3")
+text = "⬅  Menu"
+
+[node name="UnlockLabel" type="Label" parent="GameOverBoard/ContentVBox" unique_id=169141537]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="SuccessPopup" type="Label" parent="." unique_id=338243539]
 visible = false

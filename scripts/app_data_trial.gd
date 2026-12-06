@@ -55,6 +55,7 @@ func write_frame_data() -> void:
 		return
 
 	var row = [
+		"%.3f" % HCcomm.device_runtime,
 		"%.2f" % HCcomm.force_1,
 		"%.2f" % HCcomm.force_2,
 		"%.2f" % HCcomm.angle_1,
@@ -70,6 +71,7 @@ func write_frame_data() -> void:
 		HCcomm.button_5,
 		HCcomm.button_6,
 		HCcomm.button_7,
+		HCcomm.button_8,
 		game_context_state,
 		"%.1f" % game_context_player_x,
 		"%.1f" % game_context_player_y,
@@ -190,7 +192,7 @@ func _on_arom_device_data_received() -> void:
 		return
 
 	var row = [
-		
+		"%.3f" % HCcomm.device_runtime,
 		"%.2f" % HCcomm.force_1,
 		"%.2f" % HCcomm.force_2,
 		"%.2f" % HCcomm.angle_1,
@@ -205,7 +207,8 @@ func _on_arom_device_data_received() -> void:
 		HCcomm.button_4,
 		HCcomm.button_5,
 		HCcomm.button_6,
-		HCcomm.button_7
+		HCcomm.button_7,
+		HCcomm.button_8
 	]
 
 	arom_raw_data_buffer += ",".join(row.map(func(x): return str(x))) + "\n"

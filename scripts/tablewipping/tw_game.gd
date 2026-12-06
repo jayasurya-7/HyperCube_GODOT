@@ -287,8 +287,8 @@ func _end_game() -> void:
 
 	var g := Appdata.selected_game
 	var expected: int = g.expected_targets if g != null else n_targets
-	var _card := Appdata.show_achievement(score, n_success, expected)
-	_card.finished.connect(func(): ui.show_game_over(score, n_success, n_targets, expected))
+	Appdata.show_achievement(score, n_success, expected)
+	ui.show_game_over(score, n_success, n_targets, expected)
 	print("🏁 TW Game Over | Score:%d | %d/%d cleaned (expected %d)" % [score, n_success, n_targets, expected])
 
 

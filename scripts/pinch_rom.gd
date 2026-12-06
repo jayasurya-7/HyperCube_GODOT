@@ -3,8 +3,10 @@ class_name PinchROM
 
 var pinch1_done:       bool   = false
 var pinch2_done:       bool   = false
+var pinch3_done:       bool   = false
 var pinch1_reach_time: float  = 0.0
 var pinch2_reach_time: float  = 0.0
+var pinch3_reach_time: float  = 0.0
 var pinch_datetime:    String = ""
 var mechanism:         String = ""
 var reaching_time:      float = 0.0
@@ -34,11 +36,13 @@ func write_to_assessment_file() -> bool:
 
 
 # ── Setter ────────────────────────────────────────────────────────────────────
-func set_pinch_data(p1_done: bool, p2_done: bool, p1_time: float, p2_time: float) -> void:
+func set_pinch_data(p1_done: bool, p2_done: bool, p3_done: bool, p1_time: float, p2_time: float, p3_time: float) -> void:
 	pinch1_done       = p1_done
 	pinch2_done       = p2_done
+	pinch3_done       = p3_done
 	pinch1_reach_time = p1_time
 	pinch2_reach_time = p2_time
+	pinch3_reach_time = p3_time
 	pinch_datetime    = Datamanager.get_formatted_datetime()
 
 
@@ -46,22 +50,24 @@ func set_pinch_data(p1_done: bool, p2_done: bool, p1_time: float, p2_time: float
 func write_file() -> bool:
 	return _write_file(
 		_path(),
-		"DateTime,Pinch1,Pinch2,Pinch1ReachTime,Pinch2ReachTime",
-		"%s,%d,%d,%.3f,%.3f" % [pinch_datetime,
-			int(pinch1_done), int(pinch2_done),
-			pinch1_reach_time, pinch2_reach_time]
+		"DateTime,Pinch1,Pinch2,Pinch3,Pinch1ReachTime,Pinch2ReachTime,Pinch3ReachTime",
+		"%s,%d,%d,%d,%.3f,%.3f,%.3f" % [pinch_datetime,
+			int(pinch1_done), int(pinch2_done), int(pinch3_done),
+			pinch1_reach_time, pinch2_reach_time, pinch3_reach_time]
 	)
 
 func load_file() -> bool:
 	var parts := _read_last_row(_path())
-	if parts.size() < 5:
+	if parts.size() < 7:
 		return false
 	pinch_datetime    = parts[0]
 	pinch1_done       = parts[1] == "1"
 	pinch2_done       = parts[2] == "1"
-	pinch1_reach_time = float(parts[3])
-	pinch2_reach_time = float(parts[4])
-	reaching_time =(pinch1_reach_time+pinch2_reach_time)/2
+	pinch3_done       = parts[3] == "1"
+	pinch1_reach_time = float(parts[4])
+	pinch2_reach_time = float(parts[5])
+	pinch3_reach_time = float(parts[6])
+	reaching_time = (pinch1_reach_time + pinch2_reach_time + pinch3_reach_time) / 3.0
 	return true
 
 
@@ -100,4 +106,6 @@ func _read_last_row(path: String) -> Array:
 		var line := f.get_line().strip_edges()
 		if line != "" and not line.begins_with(":") and not line.begins_with("Date"):
 			last = line
-	return last.split(",") if last != "" else []
+	if last == "":
+		return []
+	return last.split(",")

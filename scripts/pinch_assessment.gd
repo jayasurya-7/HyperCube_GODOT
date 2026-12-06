@@ -8,7 +8,7 @@ var _hint_lbl:        Label    = null
 var _arc_layer:       Node2D   = null
 
 # ── scene card nodes ──────────────────────────────────────────────────────────
-const CARD_NODES_LIST := ["card_pinch1", "card_pinch2"]
+const CARD_NODES_LIST := ["card_pinch1", "card_pinch2", "card_pinch3"]
 var _card_bg:            Array = []
 var _card_name_lbl:      Array = []
 var _card_checks:        Array = []
@@ -33,6 +33,7 @@ const PROG_FILL_W := 470.0
 const PHASE_COLORS := [
 	Color(0.0,  0.9, 1.0),
 	Color(0.78, 0.0, 1.0),
+	Color(1.0,  0.6, 0.0),
 ]
 
 # ── assessment state ──────────────────────────────────────────────────────────
@@ -40,19 +41,25 @@ var pinch1_step1_complete: bool  = false
 var pinch1_step2_complete: bool  = false
 var pinch2_step1_complete: bool  = false
 var pinch2_step2_complete: bool  = false
+var pinch3_step1_complete: bool  = false
+var pinch3_step2_complete: bool  = false
 var pinch1_incapable:      bool  = false
 var pinch2_incapable:      bool  = false
+var pinch3_incapable:      bool  = false
 
 var pinch1_active: bool = false
 var pinch2_active: bool = false
+var pinch3_active: bool = false
 
 var pinch1_first_press_happened: bool = false
 var pinch2_first_press_happened: bool = false
+var pinch3_first_press_happened: bool = false
 
 var pinch1_reach_time: float = 0.0
 var pinch2_reach_time: float = 0.0
+var pinch3_reach_time: float = 0.0
 
-enum AssessmentPhase { PINCH1, PINCH2, COMPLETE }
+enum AssessmentPhase { PINCH1, PINCH2, PINCH3, COMPLETE }
 var current_phase := AssessmentPhase.PINCH1
 
 # ── draw / animation state ────────────────────────────────────────────────────
@@ -141,7 +148,7 @@ func _on_card_gui_input(event: InputEvent, idx: int) -> void:
 
 
 func _select_phase(idx: int) -> void:
-	var phases := [AssessmentPhase.PINCH1, AssessmentPhase.PINCH2]
+	var phases := [AssessmentPhase.PINCH1, AssessmentPhase.PINCH2, AssessmentPhase.PINCH3]
 	current_phase = phases[idx]
 	AssessmentBase.reset_phase()
 	_reset_phase_assessment(idx)
@@ -158,19 +165,25 @@ func _reset_phase_assessment(idx: int) -> void:
 			pinch2_step1_complete = false; pinch2_step2_complete = false
 			pinch2_first_press_happened = false
 			pinch2_reach_time = 0.0;       pinch2_incapable     = false
+		2:
+			pinch3_step1_complete = false; pinch3_step2_complete = false
+			pinch3_first_press_happened = false
+			pinch3_reach_time = 0.0;       pinch3_incapable     = false
 
 
 func _is_phase_done(i: int) -> bool:
 	match i:
 		0: return pinch1_incapable or (pinch1_step1_complete and pinch1_step2_complete)
 		1: return pinch2_incapable or (pinch2_step1_complete and pinch2_step2_complete)
+		2: return pinch3_incapable or (pinch3_step1_complete and pinch3_step2_complete)
 	return false
 
 
 func _find_next_unfinished() -> AssessmentPhase:
-	for i in 2:
+	var phases := [AssessmentPhase.PINCH1, AssessmentPhase.PINCH2, AssessmentPhase.PINCH3]
+	for i in 3:
 		if not _is_phase_done(i):
-			return ([AssessmentPhase.PINCH1, AssessmentPhase.PINCH2] as Array)[i]
+			return phases[i]
 	return AssessmentPhase.COMPLETE
 
 
@@ -197,11 +210,12 @@ func _reset_step2_for_phase() -> void:
 	match current_phase:
 		AssessmentPhase.PINCH1: pinch1_step2_complete = false; pinch1_reach_time = 0.0
 		AssessmentPhase.PINCH2: pinch2_step2_complete = false; pinch2_reach_time = 0.0
+		AssessmentPhase.PINCH3: pinch3_step2_complete = false; pinch3_reach_time = 0.0
 
 
 func _on_incapable_pressed(idx: int) -> void:
 	_warning_phase = idx
-	var names := ["PINCH 1", "PINCH 2"]
+	var names := ["PINCH 1", "PINCH 2", "PINCH 3"]
 	if _warning_msg_lbl:
 		_warning_msg_lbl.text = "Mark  %s  as INCAPABLE?\n\nResult will be saved as 0." % names[idx]
 	_show_warning()
@@ -214,6 +228,7 @@ func _on_warning_ok() -> void:
 	match _warning_phase:
 		0: pinch1_incapable = true; pinch1_step1_complete = true; pinch1_step2_complete = true
 		1: pinch2_incapable = true; pinch2_step1_complete = true; pinch2_step2_complete = true
+		2: pinch3_incapable = true; pinch3_step1_complete = true; pinch3_step2_complete = true
 	_warning_phase = -1
 	_advance_phase(_find_next_unfinished())
 
@@ -271,6 +286,7 @@ func _phase_index() -> int:
 	match current_phase:
 		AssessmentPhase.PINCH1: return 0
 		AssessmentPhase.PINCH2: return 1
+		AssessmentPhase.PINCH3: return 2
 	return -1
 
 
@@ -280,12 +296,12 @@ func _get_phase_color() -> Color:
 
 
 func _update_cards() -> void:
-	var step1 := [pinch1_step1_complete, pinch2_step1_complete]
-	var incap  := [pinch1_incapable, pinch2_incapable]
+	var step1 := [pinch1_step1_complete, pinch2_step1_complete, pinch3_step1_complete]
+	var incap  := [pinch1_incapable, pinch2_incapable, pinch3_incapable]
 	var idx    := _phase_index()
 	var base   := AssessmentBase
 
-	for i in 2:
+	for i in 3:
 		var is_active:    bool  = (i == idx)
 		var is_done:      bool  = _is_phase_done(i)
 		var is_incapable: bool  = incap[i]
@@ -434,6 +450,7 @@ func _is_current_active() -> bool:
 	match current_phase:
 		AssessmentPhase.PINCH1: return pinch1_active
 		AssessmentPhase.PINCH2: return pinch2_active
+		AssessmentPhase.PINCH3: return pinch3_active
 	return false
 
 
@@ -441,6 +458,7 @@ func _first_press_happened() -> bool:
 	match current_phase:
 		AssessmentPhase.PINCH1: return pinch1_first_press_happened
 		AssessmentPhase.PINCH2: return pinch2_first_press_happened
+		AssessmentPhase.PINCH3: return pinch3_first_press_happened
 	return false
 
 
@@ -448,6 +466,7 @@ func _step1_done() -> bool:
 	match current_phase:
 		AssessmentPhase.PINCH1: return pinch1_step1_complete
 		AssessmentPhase.PINCH2: return pinch2_step1_complete
+		AssessmentPhase.PINCH3: return pinch3_step1_complete
 	return false
 
 
@@ -475,7 +494,7 @@ func _draw_arc_content(canvas: Node2D) -> void:
 	center.x += AssessmentBase.arc_shake_offset
 	var r_arc := r_circ + 22.0
 	if current_phase == AssessmentPhase.COMPLETE:
-		var both_incapable := pinch1_incapable and pinch2_incapable
+		var both_incapable := pinch1_incapable and pinch2_incapable and pinch3_incapable
 		if not both_incapable:
 			canvas.draw_arc(center, r_arc, 0.0, TAU, 80, Color(0.18, 0.18, 0.18, 0.7), 20.0, true)
 			canvas.draw_arc(center, r_arc, -PI * 0.5, -PI * 0.5 + TAU, 80, Color(1.0, 0.2, 0.2), 20.0, true)
@@ -554,6 +573,7 @@ func _on_hold_just_completed(completed_step: int) -> void:
 		match current_phase:
 			AssessmentPhase.PINCH1: pinch1_step1_complete = true
 			AssessmentPhase.PINCH2: pinch2_step1_complete = true
+			AssessmentPhase.PINCH3: pinch3_step1_complete = true
 	_update_cards()
 	_update_hint()
 
@@ -568,6 +588,10 @@ func _on_step2_hold_registered(count: int) -> void:
 			AssessmentPhase.PINCH2:
 				pinch2_step2_complete = true
 				pinch2_reach_time     = AssessmentBase.phase_timer
+				_advance_phase(_find_next_unfinished())
+			AssessmentPhase.PINCH3:
+				pinch3_step2_complete = true
+				pinch3_reach_time     = AssessmentBase.phase_timer
 				_advance_phase(_find_next_unfinished())
 	else:
 		ScAudioManager.play_asmnt_reach()
@@ -625,6 +649,7 @@ func _on_device_data_received() -> void:
 	match current_phase:
 		AssessmentPhase.PINCH1: _handle_pinch1_data()
 		AssessmentPhase.PINCH2: _handle_pinch2_data()
+		AssessmentPhase.PINCH3: _handle_pinch3_data()
 
 
 func _handle_pinch1_data() -> void:
@@ -639,6 +664,12 @@ func _handle_pinch2_data() -> void:
 	_on_active_changed(was, pinch2_active)
 
 
+func _handle_pinch3_data() -> void:
+	var was := pinch3_active
+	pinch3_active = HCcomm.button_8 == 0
+	_on_active_changed(was, pinch3_active)
+
+
 func _on_active_changed(was: bool, now: bool) -> void:
 	if was == now:
 		return
@@ -646,6 +677,7 @@ func _on_active_changed(was: bool, now: bool) -> void:
 		match current_phase:
 			AssessmentPhase.PINCH1: pinch1_first_press_happened = true
 			AssessmentPhase.PINCH2: pinch2_first_press_happened = true
+			AssessmentPhase.PINCH3: pinch3_first_press_happened = true
 	if now and AssessmentBase.current_step == 1 and _step1_done():
 		_nudge_continue_btn(_phase_index())
 	if not now:
@@ -684,20 +716,27 @@ func _on_save_pressed() -> void:
 		push_error("PinchAssessment: no mechanism selected")
 		return
 
-	if not (pinch1_incapable and pinch2_incapable):
+	if not (pinch1_incapable and pinch2_incapable and pinch3_incapable):
 		var pinch_rom := mech.new_rom as PinchROM
 		if pinch_rom == null:
 			push_error("PinchAssessment: new_rom is not PinchROM")
 			return
 		var p1_done := pinch1_step1_complete and pinch1_step2_complete and not pinch1_incapable
 		var p2_done := pinch2_step1_complete and pinch2_step2_complete and not pinch2_incapable
-		pinch_rom.set_pinch_data(p1_done, p2_done, pinch1_reach_time, pinch2_reach_time)
+		var p3_done := pinch3_step1_complete and pinch3_step2_complete and not pinch3_incapable
+		pinch_rom.set_pinch_data(p1_done, p2_done, p3_done, pinch1_reach_time, pinch2_reach_time, pinch3_reach_time)
 		if not pinch_rom.write_to_assessment_file():
 			if _hint_lbl:
 				_hint_lbl.text = "SAVE FAILED"
 				_hint_lbl.add_theme_color_override("font_color", Color.RED)
 			push_error("PinchAssessment: ROM write failed")
 			return
+
+		# Reload old_rom from the file just written so games can read the correct
+		# pinch1_done / pinch2_done flags without re-selecting the mechanism.
+		var old_pinch := mech.old_rom as PinchROM
+		if old_pinch != null:
+			old_pinch.load_file()
 
 	if _hint_lbl:
 		_hint_lbl.text = "✓  SAVED"

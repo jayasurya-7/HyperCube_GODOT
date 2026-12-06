@@ -28,6 +28,14 @@ var _max_row_ind:   Control = null
 const FLASH_COL_MIN: Color  = Color(0.15, 1.0, 0.45, 1.0)
 const FLASH_COL_MAX: Color  = Color(0.0,  0.82, 1.0, 1.0)
 
+# Direction arrow overlays for SETMAX / SETMIN phases
+var _setmax_ind_left:  Control = null
+var _setmax_ind_right: Control = null
+var _setmin_ind_left:  Control = null
+var _setmin_ind_right: Control = null
+const COL_EXPAND:   Color = Color(0.0,  0.78, 1.0, 1.0)
+const COL_COMPRESS: Color = Color(1.0,  0.45, 0.0, 1.0)
+
 var distance_current: float = 6.0
 var distance_start: float = 6.0
 var distance_min: float = 6.0
@@ -112,10 +120,10 @@ func _process(_delta: float) -> void:
 
 func _physics_process(_delta: float) -> void:
 	var dt = get_physics_process_delta_time()
+	pulse_time += dt
 	if current_step == AssessmentStep.REACHING:
 		if not step_reaching_complete:
 			reaching_timer += dt
-		pulse_time += dt
 
 		if reach_count_label:
 			reach_count_label.text = "%d" % reach_count
@@ -161,6 +169,14 @@ func _update_min_bars() -> void:
 		minprogressbar2.value = distance_current
 		minprogressbar2.modulate = Color(1, 1, 1, 1)
 
+	# Compress direction arrows (inward: RTL bar → right, LTR bar → left)
+	if minprogressbar2 != null and minprogressbar1 != null:
+		if _setmin_ind_left == null:
+			_setmin_ind_left  = _make_ind_overlay()
+			_setmin_ind_right = _make_ind_overlay()
+		_update_dir_arrow(_setmin_ind_left,  minprogressbar2, false, COL_COMPRESS, pulse_time)
+		_update_dir_arrow(_setmin_ind_right, minprogressbar1, true,  COL_COMPRESS, pulse_time)
+
 func _update_max_bars() -> void:
 	# Track maximum distance during recovery phase
 	if distance_current > distance_max:
@@ -173,6 +189,14 @@ func _update_max_bars() -> void:
 	if maxprogressbar2:
 		maxprogressbar2.value = distance_current
 		maxprogressbar2.modulate = Color(1, 1, 1, 1)
+
+	# Expand direction arrows (outward: RTL bar → left, LTR bar → right)
+	if maxprogressbar2 != null and maxprogressbar1 != null:
+		if _setmax_ind_left == null:
+			_setmax_ind_left  = _make_ind_overlay()
+			_setmax_ind_right = _make_ind_overlay()
+		_update_dir_arrow(_setmax_ind_left,  maxprogressbar2, true,  COL_EXPAND, pulse_time)
+		_update_dir_arrow(_setmax_ind_right, maxprogressbar1, false, COL_EXPAND, pulse_time)
 
 func _update_reaching_bars() -> void:
 	if minprogressbar1: minprogressbar1.value = distance_min
@@ -373,8 +397,41 @@ func _update_display() -> void:
 			AssessmentStep.COMPLETE:
 				status_label.text = "✓ Assessment complete! Click SAVE ASSESSMENT to store results"
 
+func _update_dir_arrow(overlay: Control, pb: ProgressBar, point_left: bool, col: Color, pt: float) -> void:
+	if pb.size.x < 10.0:
+		return
+	overlay.global_position = pb.global_position + Vector2(0.0, -50.0)
+	overlay.size = Vector2(pb.size.x, 46.0)
+	overlay.set_meta("point_left", point_left)
+	overlay.set_meta("col",        col)
+	overlay.set_meta("pt",         pt)
+	overlay.queue_redraw()
+	if not overlay.get_meta("dir_conn", false):
+		overlay.draw.connect(_on_draw_dir_arrow.bind(overlay))
+		overlay.set_meta("dir_conn", true)
+
+
+func _on_draw_dir_arrow(overlay: Control) -> void:
+	var point_left: bool = overlay.get_meta("point_left", true)
+	var col:        Color = overlay.get_meta("col", COL_EXPAND)
+	var pt:         float = overlay.get_meta("pt",  0.0)
+	var w: float = overlay.size.x
+	var cy: float = overlay.size.y * 0.5
+	var alpha := 0.4 + 0.6 * (0.5 + 0.5 * sin(pt * 4.0))
+	var hs    := 10.0
+	for i in range(3):
+		var cx := w * (0.25 + 0.25 * float(i))
+		_draw_centered_arrow(overlay, cx, cy, point_left,
+			Color(col.r, col.g, col.b, alpha),
+			Color(col.r, col.g, col.b, alpha * 0.2),
+			1.5, hs, 20.0)
+
+
 func _on_setmax_pressed() -> void:
-	
+	for ovl in [_setmax_ind_left, _setmax_ind_right]:
+		if ovl: ovl.queue_free()
+	_setmax_ind_left = null; _setmax_ind_right = null
+
 	distance_max = distance_current
 	current_step = AssessmentStep.SETMIN
 	setmax_button.visible = false
@@ -384,7 +441,10 @@ func _on_setmax_pressed() -> void:
 	print("TripodAssessment: Maximum distance set to %.2f cm - Now finding minimum" % [distance_max])
 
 func _on_setmin_pressed() -> void:
-	
+	for ovl in [_setmin_ind_left, _setmin_ind_right]:
+		if ovl: ovl.queue_free()
+	_setmin_ind_left = null; _setmin_ind_right = null
+
 	distance_min = distance_current
 	setmin_button.visible = false
 	if start_button:
@@ -533,6 +593,10 @@ func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://scene/mechanism.tscn")
 
 func _cleanup() -> void:
+	for ovl in [_setmax_ind_left, _setmax_ind_right, _setmin_ind_left, _setmin_ind_right]:
+		if ovl: ovl.queue_free()
+	_setmax_ind_left = null; _setmax_ind_right = null
+	_setmin_ind_left = null; _setmin_ind_right = null
 	# Disconnect from signals to prevent errors when re-entering scene
 	if HCcomm and HCcomm.is_connected("new_device_data", Callable(self, "_on_device_data_received")):
 		HCcomm.disconnect("new_device_data", Callable(self, "_on_device_data_received"))

@@ -13,4 +13,5 @@ f buttonPin4State
 f buttonPin5State
 f buttonPin6State
 f buttonPin7State
+f buttonPin8State
 

@@ -428,8 +428,8 @@ func _end_game() -> void:
 	for f: Node in _fruits:
 		f.deselect()
 	var expected: int = Appdata.selected_game.expected_targets if Appdata.selected_game != null else _targets
-	var _card := Appdata.show_achievement(_score, _successes, expected)
-	_card.finished.connect(func(): _ui.show_game_over(_score, _successes, _targets, expected))
+	Appdata.show_achievement(_score, _successes, expected)
+	_ui.show_game_over(_score, _successes, _targets, expected)
 	print("🏁 Juicer Over | Score:%d | %d/%d juiced (expected %d)" % [_score, _successes, _targets, expected])
 
 

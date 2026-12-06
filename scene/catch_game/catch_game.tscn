@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://r31gwyaqt755" path="res://assets/catch_game/Scissors.png" id="10_paqr4"]
 [ext_resource type="Texture2D" uid="uid://wxmy8g4do5tf" path="res://assets/catch_game/bomb.png" id="11_hy7by"]
 [ext_resource type="Texture2D" uid="uid://du3kq8bamuiyb" path="res://assets/catch_game/knife.png" id="11_xy2n1"]
+[ext_resource type="FontFile" uid="uid://cidseyt05ji0v" path="res://assets/fonts/CSBolgery-Regular_demo.otf" id="16_shhk2"]
+[ext_resource type="FontFile" uid="uid://4jbflt44jpp6" path="res://assets/fonts/Grandstander-VariableFont_wght.ttf" id="17_e4sey"]
 [ext_resource type="Texture2D" uid="uid://kwcjyyaksqc5" path="res://assets/ui/start game board.png" id="20_startboard"]
 [ext_resource type="Texture2D" uid="uid://sk2a0xm7sp3k" path="res://assets/ui/gameover board.png" id="21_gameoverboard"]
 [ext_resource type="Texture2D" uid="uid://bmwg8y55461y8" path="res://assets/ui/Button13.png" id="22_btn13"]
@@ -46,16 +48,16 @@ region = Rect2(434.02777, 866.5829, 155.89746, 129.41473)
 atlas = ExtResource("2_yjgeo")
 region = Rect2(405.06177, 565.8208, 217.21704, 177.11548)
 
-[sub_resource type="StyleBoxTexture" id="CG_PlayBtnNormal"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ccdnm"]
 texture = ExtResource("22_btn13")
 
-[sub_resource type="StyleBoxTexture" id="CG_PlayBtnHover"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nctgn"]
 texture = ExtResource("23_btn08")
 
-[sub_resource type="StyleBoxTexture" id="CG_MenuBtnNormal"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d2rgj"]
 texture = ExtResource("24_btnv01")
 
-[sub_resource type="StyleBoxTexture" id="CG_MenuBtnHover"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a6b2x"]
 texture = ExtResource("25_btnv05")
 
 [sub_resource type="StyleBoxTexture" id="CG_ExitBtnNormal"]
@@ -385,62 +387,154 @@ layout_mode = 0
 offset_left = 581.0
 offset_top = 183.0
 offset_right = 1263.0
-offset_bottom = 910.0
+offset_bottom = 972.0
 texture = ExtResource("21_gameoverboard")
 expand_mode = 1
 
-[node name="ContentVBox" type="VBoxContainer" parent="CatchGameUI/Control/GameOverBoard" unique_id=100000009]
+[node name="ContentVBox" type="VBoxContainer" parent="CatchGameUI/Control/GameOverBoard" unique_id=2069413706]
+layout_direction = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 80.0
-offset_top = 60.0
-offset_right = -80.0
-offset_bottom = -60.0
+offset_left = 134.0
+offset_top = 32.0
+offset_right = -131.0
+offset_bottom = -49.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 28
+theme_override_constants/separation = 30
 alignment = 1
 
-[node name="GameOverLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=749414581]
+[node name="GameOverLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=21982515]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
-theme_override_font_sizes/font_size = 72
+theme_override_fonts/font = ExtResource("16_shhk2")
+theme_override_font_sizes/font_size = 86
 text = "GAME OVER!"
 horizontal_alignment = 1
 
-[node name="ResultsLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=785958846]
+[node name="PctLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=619915758]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("10_1y2e5")
+theme_override_font_sizes/font_size = 88
+text = "0%"
+horizontal_alignment = 1
+
+[node name="Stat1HBox" type="HBoxContainer" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=439923502]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox/Stat1HBox" unique_id=480429425]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 34
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("17_e4sey")
+theme_override_font_sizes/font_size = 39
+text = "Caught + Dodged"
+
+[node name="ValueLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox/Stat1HBox" unique_id=1679687352]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0  /  0"
+horizontal_alignment = 2
+
+[node name="Stat2HBox" type="HBoxContainer" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=1300575035]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox/Stat2HBox" unique_id=1965733838]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("17_e4sey")
+theme_override_font_sizes/font_size = 39
+text = "Score"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox/Stat2HBox" unique_id=1698408046]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Stat3HBox" type="HBoxContainer" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=1663933565]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox/Stat3HBox" unique_id=1839369846]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("17_e4sey")
+theme_override_font_sizes/font_size = 39
+text = "Objects Spawned"
+
+[node name="ValueLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox/Stat3HBox" unique_id=896709118]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+
+[node name="ResultsLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=530252525]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.05, 0.05, 1)
+theme_override_font_sizes/font_size = 32
 text = "Score: 0"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="RestartButton" type="Button" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=1264804071]
-custom_minimum_size = Vector2(340, 75)
+[node name="BtnHBox" type="HBoxContainer" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=818963793]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="CatchGameUI/Control/GameOverBoard/ContentVBox/BtnHBox" unique_id=555177920]
+custom_minimum_size = Vector2(210, 56)
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("CG_PlayBtnNormal")
-theme_override_styles/pressed = SubResource("CG_PlayBtnNormal")
-theme_override_styles/hover = SubResource("CG_PlayBtnHover")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_ccdnm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ccdnm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nctgn")
 text = "▶  Play Again"
 
-[node name="MenuButton" type="Button" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=400000001]
-custom_minimum_size = Vector2(340, 75)
+[node name="MenuButton" type="Button" parent="CatchGameUI/Control/GameOverBoard/ContentVBox/BtnHBox" unique_id=905630434]
+custom_minimum_size = Vector2(210, 56)
 layout_mode = 2
-size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("CG_MenuBtnNormal")
-theme_override_styles/pressed = SubResource("CG_MenuBtnNormal")
-theme_override_styles/hover = SubResource("CG_MenuBtnHover")
-text = "Back to Menu"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_d2rgj")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_d2rgj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_a6b2x")
+text = "⬅  Menu"
+
+[node name="UnlockLabel" type="Label" parent="CatchGameUI/Control/GameOverBoard/ContentVBox" unique_id=1469971872]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="ExitButton" type="Button" parent="CatchGameUI/Control" unique_id=400000002]
 visible = false

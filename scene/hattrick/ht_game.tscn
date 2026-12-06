@@ -15,7 +15,9 @@
 [ext_resource type="Texture2D" uid="uid://c2kvtt4ccy8at" path="res://assets/ui/Btn_V01.png" id="12_btnv01"]
 [ext_resource type="Texture2D" uid="uid://daqibh5tqjbfl" path="res://assets/ui/Btn_V05.png" id="13_btnv05"]
 [ext_resource type="Texture2D" uid="uid://cui1ajpmfoeo8" path="res://assets/ui/Btn_V03.png" id="14_btnv03"]
+[ext_resource type="FontFile" uid="uid://cidseyt05ji0v" path="res://assets/fonts/CSBolgery-Regular_demo.otf" id="14_lixur"]
 [ext_resource type="Texture2D" uid="uid://dcvu4oconjgk2" path="res://assets/ui/Btn_V04.png" id="15_btnv04"]
+[ext_resource type="FontFile" uid="uid://4jbflt44jpp6" path="res://assets/fonts/Grandstander-VariableFont_wght.ttf" id="15_hk2ta"]
 [ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="16_font"]
 
 [sub_resource type="StyleBoxTexture" id="HT_ExitBtnNormal"]
@@ -208,19 +210,20 @@ layout_mode = 0
 offset_left = 580.0
 offset_top = 185.0
 offset_right = 1340.0
-offset_bottom = 900.0
+offset_bottom = 955.0
 texture = ExtResource("9_goboard")
 expand_mode = 1
 
 [node name="ContentVBox" type="VBoxContainer" parent="HTUI/Control/GameOverBoard" unique_id=400000021]
+layout_direction = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 80.0
-offset_top = 60.0
-offset_right = -80.0
-offset_bottom = -60.0
+offset_left = 134.0
+offset_top = 32.0
+offset_right = -131.0
+offset_bottom = -49.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 30
@@ -229,9 +232,90 @@ alignment = 1
 [node name="GameOverLabel" type="Label" parent="HTUI/Control/GameOverBoard/ContentVBox" unique_id=400000023]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
-theme_override_font_sizes/font_size = 68
+theme_override_fonts/font = ExtResource("14_lixur")
+theme_override_font_sizes/font_size = 86
 text = "GAME OVER!"
 horizontal_alignment = 1
+
+[node name="PctLabel" type="Label" parent="HTUI/Control/GameOverBoard/ContentVBox" unique_id=400000031]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("16_font")
+theme_override_font_sizes/font_size = 88
+text = "0%"
+horizontal_alignment = 1
+
+[node name="Stat1HBox" type="HBoxContainer" parent="HTUI/Control/GameOverBoard/ContentVBox" unique_id=400000032]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="HTUI/Control/GameOverBoard/ContentVBox/Stat1HBox" unique_id=400000033]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("15_hk2ta")
+theme_override_font_sizes/font_size = 39
+text = "Balls Caught"
+
+[node name="ValueLabel" type="Label" parent="HTUI/Control/GameOverBoard/ContentVBox/Stat1HBox" unique_id=400000034]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0  /  0"
+horizontal_alignment = 2
+
+[node name="Stat2HBox" type="HBoxContainer" parent="HTUI/Control/GameOverBoard/ContentVBox" unique_id=400000035]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="HTUI/Control/GameOverBoard/ContentVBox/Stat2HBox" unique_id=400000036]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("15_hk2ta")
+theme_override_font_sizes/font_size = 39
+text = "Score"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="HTUI/Control/GameOverBoard/ContentVBox/Stat2HBox" unique_id=400000037]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Stat3HBox" type="HBoxContainer" parent="HTUI/Control/GameOverBoard/ContentVBox" unique_id=400000038]
+layout_mode = 2
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="HTUI/Control/GameOverBoard/ContentVBox/Stat3HBox" unique_id=400000039]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(7.3441695e-12, 7.9827674e-05, 0.000107528795, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("15_hk2ta")
+theme_override_font_sizes/font_size = 39
+text = "Balls Spawned"
+
+[node name="ValueLabel" type="Label" parent="HTUI/Control/GameOverBoard/ContentVBox/Stat3HBox" unique_id=400000040]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
 
 [node name="ResultsLabel" type="Label" parent="HTUI/Control/GameOverBoard/ContentVBox" unique_id=400000024]
 layout_mode = 2
@@ -241,29 +325,40 @@ text = "Score: 0"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="RestartButton" type="Button" parent="HTUI/Control/GameOverBoard/ContentVBox" unique_id=400000025]
-custom_minimum_size = Vector2(320, 72)
+[node name="BtnHBox" type="HBoxContainer" parent="HTUI/Control/GameOverBoard/ContentVBox" unique_id=400000041]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="HTUI/Control/GameOverBoard/ContentVBox/BtnHBox" unique_id=400000025]
+custom_minimum_size = Vector2(210, 56)
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("HT_PlayBtnNormal")
 theme_override_styles/pressed = SubResource("HT_PlayBtnNormal")
 theme_override_styles/hover = SubResource("HT_PlayBtnHover")
-text = "Play Again"
+text = "▶  Play Again"
 
-[node name="MenuButton" type="Button" parent="HTUI/Control/GameOverBoard/ContentVBox" unique_id=400000026]
-custom_minimum_size = Vector2(320, 72)
+[node name="MenuButton" type="Button" parent="HTUI/Control/GameOverBoard/ContentVBox/BtnHBox" unique_id=400000026]
+custom_minimum_size = Vector2(210, 56)
 layout_mode = 2
-size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("HT_MenuBtnNormal")
 theme_override_styles/pressed = SubResource("HT_MenuBtnNormal")
 theme_override_styles/hover = SubResource("HT_MenuBtnHover")
-text = "Back to Menu"
+text = "⬅  Menu"
+
+[node name="UnlockLabel" type="Label" parent="HTUI/Control/GameOverBoard/ContentVBox" unique_id=400000042]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="SuccessPopup" type="Control" parent="HTUI" unique_id=400000027]
 visible = false

@@ -519,11 +519,9 @@ func _end_game() -> void:
 	ScAudioManager.stop_music()
 	ScAudioManager.play_gameover()
 	var expected: int = Appdata.selected_game.expected_targets if Appdata.selected_game != null else total
-	var _card := Appdata.show_achievement(_score, correct, expected)
-	_card.finished.connect(func():
-		if ui and ui.has_method("show_game_over"):
-			ui.show_game_over(_score, correct, total, expected)
-	)
+	Appdata.show_achievement(_score, correct, expected)
+	if ui and ui.has_method("show_game_over"):
+		ui.show_game_over(_score, correct, total, expected)
 
 
 func restart_game() -> void:
@@ -547,9 +545,10 @@ func _read_active_input() -> bool:
 	if mech == null: return false
 	if mech.name == "PINCH":
 		var rom := mech.old_rom as PinchROM
-		if rom == null: return HCcomm.button_7 == 0 or HCcomm.button_6 == 0
+		if rom == null: return HCcomm.button_7 == 0 or HCcomm.button_6 == 0 or HCcomm.button_8 == 0
 		return (rom.pinch1_done and HCcomm.button_7 == 0) or \
-			   (rom.pinch2_done and HCcomm.button_6 == 0)
+			   (rom.pinch2_done and HCcomm.button_6 == 0) or \
+			   (rom.pinch3_done and HCcomm.button_8 == 0)
 	if mech.name == "BUTTONS":
 		return HCcomm.button_1 == 0 or HCcomm.button_2 == 0 or HCcomm.button_3 == 0 \
 			or HCcomm.button_4 == 0 or HCcomm.button_5 == 0

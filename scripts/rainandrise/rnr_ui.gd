@@ -7,8 +7,17 @@ extends CanvasLayer
 @onready var start_board:     TextureRect = $Control/StartBoard
 @onready var game_over_board: TextureRect = $Control/GameOverBoard
 @onready var results_label:   Label       = $Control/GameOverBoard/ContentVBox/ResultsLabel
-@onready var restart_button:  Button      = $Control/GameOverBoard/ContentVBox/RestartButton
-@onready var menu_button:     Button      = $Control/GameOverBoard/ContentVBox/MenuButton
+@onready var go_pct_label:    Label       = $Control/GameOverBoard/ContentVBox/PctLabel
+@onready var go_stat1_hbox:   HBoxContainer = $Control/GameOverBoard/ContentVBox/Stat1HBox
+@onready var go_stat1_val:    Label       = $Control/GameOverBoard/ContentVBox/Stat1HBox/ValueLabel
+@onready var go_stat2_hbox:   HBoxContainer = $Control/GameOverBoard/ContentVBox/Stat2HBox
+@onready var go_stat2_val:    Label       = $Control/GameOverBoard/ContentVBox/Stat2HBox/ValueLabel
+@onready var go_stat3_hbox:   HBoxContainer = $Control/GameOverBoard/ContentVBox/Stat3HBox
+@onready var go_stat3_val:    Label       = $Control/GameOverBoard/ContentVBox/Stat3HBox/ValueLabel
+@onready var go_btn_hbox:     HBoxContainer = $Control/GameOverBoard/ContentVBox/BtnHBox
+@onready var restart_button:  Button      = $Control/GameOverBoard/ContentVBox/BtnHBox/RestartButton
+@onready var menu_button:     Button      = $Control/GameOverBoard/ContentVBox/BtnHBox/MenuButton
+@onready var go_unlock_lbl:   Label       = $Control/GameOverBoard/ContentVBox/UnlockLabel
 @onready var success_popup:   Control     = $SuccessPopup
 @onready var failure_popup:   Control     = $FailurePopup
 
@@ -51,14 +60,52 @@ func show_playing() -> void:
 func show_game_over(score: int, success: int, spawned: int, expected: int) -> void:
 	exit_button.visible     = false
 	game_over_board.visible = true
-	var pct := (float(success) / float(expected) * 100.0) if expected > 0 else 0.0
-	results_label.text = (
-		"Score: %d\n" +
-		"Seeds Spawned: %d\n" +
-		"Seeds Watered: %d / %d\n" +
-		"Achievement: %.1f%%"
-	) % [score, spawned, success, expected, pct]
+	results_label.visible   = false
+
+	var pct       := (float(success) / float(expected) * 100.0) if expected > 0 else 0.0
+	var final_col := _go_pct_color(pct)
+
+	go_stat1_val.text = "%d  /  %d" % [success, expected]
+	go_stat2_val.text = str(score)
+	go_stat3_val.text = str(spawned)
+
+	var msg: String = Appdata.pending_unlock_msg
+	go_unlock_lbl.visible = msg != ""
+	if msg != "":
+		go_unlock_lbl.text = msg
+		go_unlock_lbl.self_modulate = Color(0.25, 1.0, 0.45, 1.0) if "🔓" in msg else Color(1.0, 0.7, 0.2, 1.0)
+		go_unlock_lbl.modulate.a = 0.0
+
+	go_pct_label.text        = "0%"
+	go_pct_label.modulate.a  = 0.0
+	go_stat1_hbox.modulate.a = 0.0
+	go_stat2_hbox.modulate.a = 0.0
+	go_stat3_hbox.modulate.a = 0.0
+	go_btn_hbox.modulate.a   = 0.0
+
+	var tw := create_tween()
+	tw.tween_property(go_pct_label, "modulate:a", 1.0, 0.3)
+	tw.tween_method(func(v: float):
+		go_pct_label.text = "%.0f%%" % v
+		go_pct_label.self_modulate = Color(0.3, 0.9, 1.0, 1.0).lerp(final_col, v / maxf(pct, 1.0))
+	, 0.0, pct, 2.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tw.tween_callback(func(): go_pct_label.self_modulate = final_col)
+	for hbox: HBoxContainer in [go_stat1_hbox, go_stat2_hbox, go_stat3_hbox]:
+		tw.tween_interval(0.1)
+		tw.tween_property(hbox, "modulate:a", 1.0, 0.3).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.2)
+	tw.tween_property(go_btn_hbox, "modulate:a", 1.0, 0.35).set_ease(Tween.EASE_OUT)
+	if msg != "":
+		tw.tween_interval(0.2)
+		tw.tween_property(go_unlock_lbl, "modulate:a", 1.0, 0.4).set_ease(Tween.EASE_OUT)
+
 	restart_button.grab_focus()
+
+
+func _go_pct_color(pct: float) -> Color:
+	if pct >= 75.0: return Color(0.2, 0.9, 0.3, 1.0)
+	if pct >= 50.0: return Color(1.0, 0.6, 0.1, 1.0)
+	return Color(1.0, 0.25, 0.25, 1.0)
 
 
 # ============================================================
@@ -104,14 +151,12 @@ func show_failure_popup() -> void:
 
 
 func _show_popup(popup: Control, label_color: Color, do_shake: bool) -> void:
-	# Vivid color + black outline so text pops on any background
 	var lbl := popup.get_child(0) as Label
 	if lbl:
 		lbl.add_theme_color_override("font_color", label_color)
 		lbl.add_theme_color_override("font_outline_color", Color.BLACK)
 		lbl.add_theme_constant_override("outline_size", 6)
 
-	# Burst in from tiny
 	popup.visible    = true
 	popup.modulate.a = 0.0
 	popup.scale      = Vector2(0.05, 0.05)
@@ -122,7 +167,6 @@ func _show_popup(popup: Control, label_color: Color, do_shake: bool) -> void:
 	tw.tween_property(popup, "scale", Vector2(1.0, 1.0), 0.14) \
 		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 
-	# Shake for failure
 	if do_shake:
 		var ox := popup.position.x
 		for i in range(5):

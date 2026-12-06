@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://c2kvtt4ccy8at" path="res://assets/ui/Btn_V01.png" id="8_btnv01"]
 [ext_resource type="Texture2D" uid="uid://daqibh5tqjbfl" path="res://assets/ui/Btn_V05.png" id="9_btnv05"]
 [ext_resource type="Texture2D" uid="uid://cui1ajpmfoeo8" path="res://assets/ui/Btn_V03.png" id="10_btnv03"]
+[ext_resource type="FontFile" uid="uid://cidseyt05ji0v" path="res://assets/fonts/CSBolgery-Regular_demo.otf" id="10_h8688"]
+[ext_resource type="FontFile" uid="uid://4jbflt44jpp6" path="res://assets/fonts/Grandstander-VariableFont_wght.ttf" id="11_48f0a"]
 [ext_resource type="Texture2D" uid="uid://dcvu4oconjgk2" path="res://assets/ui/Btn_V04.png" id="11_btnv04"]
 [ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="12_font"]
 
@@ -36,7 +38,7 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StainTimerFill"]
-bg_color = Color(1.0, 0.65, 0.1, 1)
+bg_color = Color(1, 0.65, 0.1, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
@@ -48,16 +50,16 @@ texture = ExtResource("10_btnv03")
 [sub_resource type="StyleBoxTexture" id="TW_ExitBtnHover"]
 texture = ExtResource("11_btnv04")
 
-[sub_resource type="StyleBoxTexture" id="TW_PlayBtnNormal"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qbgi3"]
 texture = ExtResource("6_btn13")
 
-[sub_resource type="StyleBoxTexture" id="TW_PlayBtnHover"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xgiqb"]
 texture = ExtResource("7_btn08")
 
-[sub_resource type="StyleBoxTexture" id="TW_MenuBtnNormal"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6uo4k"]
 texture = ExtResource("8_btnv01")
 
-[sub_resource type="StyleBoxTexture" id="TW_MenuBtnHover"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kcqct"]
 texture = ExtResource("9_btnv05")
 
 [sub_resource type="ParticleProcessMaterial" id="SprayMat"]
@@ -158,8 +160,8 @@ offset_right = 1240.0
 offset_bottom = 142.0
 theme_override_styles/background = SubResource("StainTimerBg")
 theme_override_styles/fill = SubResource("StainTimerFill")
-show_percentage = false
 value = 100.0
+show_percentage = false
 
 [node name="StainTimerLabel" type="Label" parent="TWUI/Control" unique_id=310000026]
 visible = false
@@ -168,7 +170,7 @@ offset_left = 680.0
 offset_top = 144.0
 offset_right = 1240.0
 offset_bottom = 168.0
-theme_override_colors/font_color = Color(1.0, 0.75, 0.2, 1)
+theme_override_colors/font_color = Color(1, 0.75, 0.2, 1)
 theme_override_font_sizes/font_size = 20
 text = "Stain Time: 20s"
 horizontal_alignment = 1
@@ -248,32 +250,113 @@ layout_mode = 0
 offset_left = 580.0
 offset_top = 185.0
 offset_right = 1340.0
-offset_bottom = 900.0
+offset_bottom = 953.0
 texture = ExtResource("5_goboard")
 expand_mode = 1
 
-[node name="ContentVBox" type="VBoxContainer" parent="TWUI/Control/GameOverBoard" unique_id=310000018]
+[node name="ContentVBox" type="VBoxContainer" parent="TWUI/Control/GameOverBoard" unique_id=1163176018]
+layout_direction = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 80.0
-offset_top = 60.0
-offset_right = -80.0
-offset_bottom = -60.0
+offset_left = 134.0
+offset_top = 32.0
+offset_right = -131.0
+offset_bottom = -49.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="GameOverLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=310000019]
+[node name="GameOverLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=1732348522]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
-theme_override_font_sizes/font_size = 68
+theme_override_fonts/font = ExtResource("10_h8688")
+theme_override_font_sizes/font_size = 86
 text = "GAME OVER!"
 horizontal_alignment = 1
 
-[node name="ResultsLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=310000020]
+[node name="PctLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=1359731020]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 88
+text = "0%"
+horizontal_alignment = 1
+
+[node name="Stat1HBox" type="HBoxContainer" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=457512131]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox/Stat1HBox" unique_id=1730539350]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("11_48f0a")
+theme_override_font_sizes/font_size = 39
+text = "Stains Cleaned"
+
+[node name="ValueLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox/Stat1HBox" unique_id=659066484]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0  /  0"
+horizontal_alignment = 2
+
+[node name="Stat2HBox" type="HBoxContainer" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=1956465113]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox/Stat2HBox" unique_id=465333390]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("11_48f0a")
+theme_override_font_sizes/font_size = 39
+text = "Score"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox/Stat2HBox" unique_id=466529178]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Stat3HBox" type="HBoxContainer" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=796584053]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox/Stat3HBox" unique_id=2095834106]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("11_48f0a")
+theme_override_font_sizes/font_size = 39
+text = "Targets Spawned"
+
+[node name="ValueLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox/Stat3HBox" unique_id=1431522412]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+
+[node name="ResultsLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=226175520]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05, 0.05, 0.05, 1)
 theme_override_font_sizes/font_size = 32
@@ -281,29 +364,40 @@ text = "Score: 0"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="RestartButton" type="Button" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=310000021]
-custom_minimum_size = Vector2(320, 72)
+[node name="BtnHBox" type="HBoxContainer" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=1512321018]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="TWUI/Control/GameOverBoard/ContentVBox/BtnHBox" unique_id=1697190486]
+custom_minimum_size = Vector2(210, 56)
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("TW_PlayBtnNormal")
-theme_override_styles/pressed = SubResource("TW_PlayBtnNormal")
-theme_override_styles/hover = SubResource("TW_PlayBtnHover")
-text = "Play Again"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_qbgi3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qbgi3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xgiqb")
+text = "▶  Play Again"
 
-[node name="MenuButton" type="Button" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=310000022]
-custom_minimum_size = Vector2(320, 72)
+[node name="MenuButton" type="Button" parent="TWUI/Control/GameOverBoard/ContentVBox/BtnHBox" unique_id=147704837]
+custom_minimum_size = Vector2(210, 56)
 layout_mode = 2
-size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("TW_MenuBtnNormal")
-theme_override_styles/pressed = SubResource("TW_MenuBtnNormal")
-theme_override_styles/hover = SubResource("TW_MenuBtnHover")
-text = "Back to Menu"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_6uo4k")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6uo4k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_kcqct")
+text = "⬅  Menu"
+
+[node name="UnlockLabel" type="Label" parent="TWUI/Control/GameOverBoard/ContentVBox" unique_id=1404116507]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="SuccessPopup" type="Control" parent="TWUI" unique_id=310000023]
 visible = false

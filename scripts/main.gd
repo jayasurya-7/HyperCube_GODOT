@@ -123,7 +123,6 @@ func _on_scan_done(ports: Array) -> void:
 func _query_serial_ports() -> Array:
 	if OS.get_name() != "Windows":
 		return []
-
 	# Find paired Bluetooth devices named "hypercube", extract their MAC from the instance ID.
 	# COM port instance IDs for Bluetooth also contain the same MAC — match them to mark IsHC.
 	var output: Array = []

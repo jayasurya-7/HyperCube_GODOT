@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://cqjxygnlamcv"]
 
 [ext_resource type="Script" uid="uid://dfumocnm1cgoa" path="res://scripts/juicer/UI.gd" id="1_ui_script"]
-[ext_resource type="Script" path="res://scripts/juicer/TargetTimerControl.gd" id="11_timer_ctrl"]
 [ext_resource type="Texture2D" uid="uid://kwcjyyaksqc5" path="res://assets/ui/start game board.png" id="2_startboard"]
 [ext_resource type="Texture2D" uid="uid://sk2a0xm7sp3k" path="res://assets/ui/gameover board.png" id="3_goboard"]
 [ext_resource type="Texture2D" uid="uid://bmwg8y55461y8" path="res://assets/ui/Button13.png" id="4_btn_play_n"]
 [ext_resource type="Texture2D" uid="uid://cn668kccj0k6y" path="res://assets/ui/Button08.png" id="5_btn_play_h"]
 [ext_resource type="Texture2D" uid="uid://c2kvtt4ccy8at" path="res://assets/ui/Btn_V01.png" id="6_btn_menu_n"]
 [ext_resource type="Texture2D" uid="uid://daqibh5tqjbfl" path="res://assets/ui/Btn_V05.png" id="7_btn_menu_h"]
+[ext_resource type="FontFile" uid="uid://cidseyt05ji0v" path="res://assets/fonts/CSBolgery-Regular_demo.otf" id="7_hejnm"]
+[ext_resource type="FontFile" uid="uid://4jbflt44jpp6" path="res://assets/fonts/Grandstander-VariableFont_wght.ttf" id="8_505ib"]
 [ext_resource type="Texture2D" uid="uid://cui1ajpmfoeo8" path="res://assets/ui/Btn_V03.png" id="8_btn_exit_n"]
 [ext_resource type="Texture2D" uid="uid://dcvu4oconjgk2" path="res://assets/ui/Btn_V04.png" id="9_btn_exit_h"]
 [ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="10_font"]
+[ext_resource type="Script" uid="uid://k3avdbkiuxj1" path="res://scripts/juicer/TargetTimerControl.gd" id="11_timer_ctrl"]
 
 [sub_resource type="StyleBoxTexture" id="Juicer_ExitNormal"]
 texture = ExtResource("8_btn_exit_n")
@@ -18,16 +20,16 @@ texture = ExtResource("8_btn_exit_n")
 [sub_resource type="StyleBoxTexture" id="Juicer_ExitHover"]
 texture = ExtResource("9_btn_exit_h")
 
-[sub_resource type="StyleBoxTexture" id="Juicer_PlayNormal"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ovp11"]
 texture = ExtResource("4_btn_play_n")
 
-[sub_resource type="StyleBoxTexture" id="Juicer_PlayHover"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sv38f"]
 texture = ExtResource("5_btn_play_h")
 
-[sub_resource type="StyleBoxTexture" id="Juicer_MenuNormal"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w4y6s"]
 texture = ExtResource("6_btn_menu_n")
 
-[sub_resource type="StyleBoxTexture" id="Juicer_MenuHover"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rc75y"]
 texture = ExtResource("7_btn_menu_h")
 
 [node name="UI" type="CanvasLayer" unique_id=340927656]
@@ -135,66 +137,158 @@ layout_mode = 0
 offset_left = 580.0
 offset_top = 185.0
 offset_right = 1340.0
-offset_bottom = 900.0
+offset_bottom = 970.0
 texture = ExtResource("3_goboard")
 expand_mode = 1
 
-[node name="ContentVBox" type="VBoxContainer" parent="Control/GameOverBoard" unique_id=100000012]
+[node name="ContentVBox" type="VBoxContainer" parent="Control/GameOverBoard" unique_id=1815659810]
+layout_direction = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 80.0
-offset_top = 60.0
-offset_right = -80.0
-offset_bottom = -60.0
+offset_left = 134.0
+offset_top = 32.0
+offset_right = -131.0
+offset_bottom = -49.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 26
+theme_override_constants/separation = 30
 alignment = 1
 
-[node name="GameOverLabel" type="Label" parent="Control/GameOverBoard/ContentVBox" unique_id=100000013]
+[node name="GameOverLabel" type="Label" parent="Control/GameOverBoard/ContentVBox" unique_id=471041179]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
-theme_override_font_sizes/font_size = 68
+theme_override_fonts/font = ExtResource("7_hejnm")
+theme_override_font_sizes/font_size = 86
 text = "GAME OVER!"
 horizontal_alignment = 1
 
-[node name="ResultsLabel" type="Label" parent="Control/GameOverBoard/ContentVBox" unique_id=100000014]
+[node name="PctLabel" type="Label" parent="Control/GameOverBoard/ContentVBox" unique_id=820416915]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 88
+text = "0%"
+horizontal_alignment = 1
+
+[node name="Stat1HBox" type="HBoxContainer" parent="Control/GameOverBoard/ContentVBox" unique_id=1579173994]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Control/GameOverBoard/ContentVBox/Stat1HBox" unique_id=825286423]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("8_505ib")
+theme_override_font_sizes/font_size = 39
+text = "Fruits Juiced"
+
+[node name="ValueLabel" type="Label" parent="Control/GameOverBoard/ContentVBox/Stat1HBox" unique_id=1122114982]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0  /  0"
+horizontal_alignment = 2
+
+[node name="Stat2HBox" type="HBoxContainer" parent="Control/GameOverBoard/ContentVBox" unique_id=1009384062]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Control/GameOverBoard/ContentVBox/Stat2HBox" unique_id=983125707]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("8_505ib")
+theme_override_font_sizes/font_size = 39
+text = "Score"
+vertical_alignment = 1
+
+[node name="ValueLabel" type="Label" parent="Control/GameOverBoard/ContentVBox/Stat2HBox" unique_id=1872130818]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Stat3HBox" type="HBoxContainer" parent="Control/GameOverBoard/ContentVBox" unique_id=1277389464]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="Control/GameOverBoard/ContentVBox/Stat3HBox" unique_id=973873198]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("8_505ib")
+theme_override_font_sizes/font_size = 39
+text = "Fruits Spawned"
+
+[node name="ValueLabel" type="Label" parent="Control/GameOverBoard/ContentVBox/Stat3HBox" unique_id=1858524167]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 39
+text = "0"
+horizontal_alignment = 2
+
+[node name="ResultsLabel" type="Label" parent="Control/GameOverBoard/ContentVBox" unique_id=1180572082]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05, 0.05, 0.05, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 32
 text = "Score: 0"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="RestartButton" type="Button" parent="Control/GameOverBoard/ContentVBox" unique_id=100000015]
-custom_minimum_size = Vector2(320, 72)
+[node name="BtnHBox" type="HBoxContainer" parent="Control/GameOverBoard/ContentVBox" unique_id=1046936212]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="Control/GameOverBoard/ContentVBox/BtnHBox" unique_id=1695610710]
+custom_minimum_size = Vector2(210, 56)
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("Juicer_PlayNormal")
-theme_override_styles/pressed = SubResource("Juicer_PlayNormal")
-theme_override_styles/hover = SubResource("Juicer_PlayHover")
-text = "Play Again"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_ovp11")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ovp11")
+theme_override_styles/hover = SubResource("StyleBoxTexture_sv38f")
+text = "▶  Play Again"
 
-[node name="MenuButton" type="Button" parent="Control/GameOverBoard/ContentVBox" unique_id=100000016]
-custom_minimum_size = Vector2(320, 72)
+[node name="MenuButton" type="Button" parent="Control/GameOverBoard/ContentVBox/BtnHBox" unique_id=87488678]
+custom_minimum_size = Vector2(210, 56)
 layout_mode = 2
-size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("Juicer_MenuNormal")
-theme_override_styles/pressed = SubResource("Juicer_MenuNormal")
-theme_override_styles/hover = SubResource("Juicer_MenuHover")
-text = "Back to Menu"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_w4y6s")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_w4y6s")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rc75y")
+text = "⬅  Menu"
+
+[node name="UnlockLabel" type="Label" parent="Control/GameOverBoard/ContentVBox" unique_id=308384796]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="TargetTimerCtrl" type="Control" parent="Control" unique_id=100000020]
 visible = false
-layout_mode = 0
+anchors_preset = 0
 offset_left = 895.0
 offset_top = 372.0
 offset_right = 1025.0
@@ -242,7 +336,7 @@ offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="FailureLabel" type="Label" parent="FailurePopup" unique_id=100000020]
+[node name="FailureLabel" type="Label" parent="FailurePopup" unique_id=95390490]
 layout_mode = 0
 offset_left = -200.0
 offset_right = 200.0

@@ -15,6 +15,8 @@ var selected_mechanism : HyperCubeMechanism
 var selected_game : HyperCubeGame
 var target_game_scene: String = ""
 var reassessing: bool = false
+var pending_unlock_msg: String = ""
+
 func initilize_user(hospital_id: String) -> void:
 	# Initialize user data
 	start_time = Datamanager.get_formatted_datetime()
@@ -69,10 +71,25 @@ func set_game(game_name: String) -> void:
 	selected_game = HyperCubeGame.new(game_name, selected_mechanism.name)
 
 
-func show_achievement(score: int, successes: int, expected: int) -> AchievementCard:
-	var gname: String = selected_game.name if selected_game != null else ""
-	var card_scene: PackedScene = load("res://scene/achievement_card.tscn")
-	var card: AchievementCard = card_scene.instantiate() as AchievementCard
-	get_tree().root.add_child(card)
-	card.setup(score, successes, expected, gname)
-	return card
+func show_achievement(_score: int, _successes: int, _expected: int) -> void:
+	pending_unlock_msg = ""
+	if selected_mechanism != null and user_data != null:
+		var status := Datamanager.get_mechanism_training_status(
+			user_data.hospital_id, selected_mechanism.name)
+		pending_unlock_msg = _build_unlock_message(status)
+
+
+func _build_unlock_message(status: Dictionary) -> String:
+	var count   : int  = status.get("trial_count", 0)
+	var n_above : int  = status.get("n_above_50", 0)
+	var unlocked: bool = status.get("unlocked", false)
+	var failed  : bool = status.get("failed", false)
+
+	if count == 0:
+		return ""
+	if unlocked:
+		return "🔓  Easy & Hard unlocked!"
+	if failed:
+		return "🔒  Normal mode only — keep practicing"
+	var need := 2 - n_above
+	return "⏳  Trial %d / 3 — need %d more above 50%% to unlock" % [count, need]

@@ -149,9 +149,36 @@ func _update_info() -> void:
 	var mech = Appdata.selected_mechanism
 	if mech.is_mechanism("Pinch") or mech.is_mechanism("Buttons"):
 		message_label.text = "Mechanism: %s  |  No AROM required — Ready to play!" % mech.name
-		return
-	var arom = mech.get_current_arom()
-	message_label.text = "Mechanism: %s  |  AROM Range: %.2f → %.2f" % [mech.name, arom[0], arom[1]]
+	else:
+		var arom = mech.get_current_arom()
+		message_label.text = "Mechanism: %s  |  AROM Range: %.2f → %.2f" % [mech.name, arom[0], arom[1]]
+
+	if Appdata.user_data != null:
+		var status := Datamanager.get_mechanism_training_status(
+			Appdata.user_data.hospital_id, mech.name)
+		message_label.text += "  |  " + _training_status_text(status)
+
+
+func _training_status_text(status: Dictionary) -> String:
+	var count   : int   = status.get("trial_count", 0)
+	var rates   : Array = status.get("trial_rates", [])
+	var n_above : int   = status.get("n_above_50", 0)
+	var unlocked: bool  = status.get("unlocked", false)
+	var failed  : bool  = status.get("failed", false)
+
+	if unlocked:
+		return "🔓 Easy & Hard unlocked!"
+	if failed:
+		return "Normal mode only (3/3 trials done)"
+	if count == 0:
+		return "Play 3 normal trials above 50%% to unlock Easy & Hard"
+
+	var rates_str := ""
+	for i in rates.size():
+		if i > 0: rates_str += "  "
+		rates_str += ("%s %.0f%%" % ["✓" if rates[i] > 50.0 else "✗", rates[i]])
+	var need := 2 - n_above
+	return "Trial %d/3: %s — need %d more above 50%% to unlock" % [count, rates_str, need]
 
 
 func _is_difficulty_unlocked() -> bool:
@@ -159,9 +186,9 @@ func _is_difficulty_unlocked() -> bool:
 		return false
 	var status := Datamanager.get_mechanism_training_status(
 		Appdata.user_data.hospital_id, Appdata.selected_mechanism.name)
-	print("🎓 Training [%s]: %d normal trials, avg %.1f%% — unlocked=%s" % [
+	print("🎓 Training [%s]: %d/3 trials, %d above 50%% — unlocked=%s failed=%s" % [
 		Appdata.selected_mechanism.name,
-		status.normal_count, status.avg_achievement, status.unlocked])
+		status.trial_count, status.n_above_50, status.unlocked, status.failed])
 	return status.unlocked
 
 

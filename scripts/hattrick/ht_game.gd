@@ -222,8 +222,8 @@ func _end_game() -> void:
 	AppDataTrial.stop_trial(n_targets, n_success, n_failure, GameDefs.HatTrick.GAME_DURATION - time_left)
 	ScAudioManager.stop_music()
 	ScAudioManager.play_gameover()
-	var _card := Appdata.show_achievement(score, n_success, expected)
-	_card.finished.connect(func(): ui.show_game_over(score, n_success, n_targets, expected))
+	Appdata.show_achievement(score, n_success, expected)
+	ui.show_game_over(score, n_success, n_targets, expected)
 	print("🏁 HatTrick Over | Score:%d | %d/%d caught" % [score, n_success, n_targets])
 
 

@@ -40,6 +40,7 @@ var button_4: int = 0
 var button_5: int = 0
 var button_6: int = 0
 var button_7: int = 0
+var button_8: int = 0
 
 # Moving average
 var moving_average_length: int = 5
@@ -49,6 +50,12 @@ var moving_average_value: float = 0.0
 # Disconnect detection
 const DATA_TIMEOUT_SEC: float = 2.5
 var _last_data_time: float = 0.0
+
+# Runtime and data-rate tracking
+var device_runtime: float = 0.0   # seconds since last successful connect
+var device_hz:      float = 0.0   # valid packets per second (1 s rolling window)
+var _hz_count:      int   = 0
+var _hz_timer:      float = 0.0
 
 func _ready():
 	load_data_format()
@@ -64,6 +71,14 @@ func _process(delta: float):
 		if _last_data_time >= DATA_TIMEOUT_SEC:
 			print("HCComm: no data for %.1fs — device disconnected" % DATA_TIMEOUT_SEC)
 			_do_disconnect()
+			return
+
+		device_runtime += delta
+		_hz_timer      += delta
+		if _hz_timer >= 1.0:
+			device_hz  = float(_hz_count) / _hz_timer
+			_hz_count  = 0
+			_hz_timer  = 0.0
 
 
 func _exit_tree() -> void:
@@ -105,6 +120,7 @@ func _parse_packets() -> void:
 				payload_bytes = payload
 				_update_device_data()
 				_last_data_time = 0.0
+				_hz_count += 1
 				new_device_data.emit()
 				packet_count += 1
 				if packet_count % 100 == 0:
@@ -154,7 +170,7 @@ func _update_device_data() -> void:
 				byte_index += 4
 
 	# Extract specific sensor values (based on Unity implementation)
-	if device_data.size() >= 15:
+	if device_data.size() >= 16:
 		force_1 = float(device_data[0])
 		force_2 = float(device_data[1])
 		angle_1 = float(device_data[2])
@@ -170,6 +186,7 @@ func _update_device_data() -> void:
 		button_5 = int(device_data[12])
 		button_6 = int(device_data[13])
 		button_7 = int(device_data[14])
+		button_8 = int(device_data[15])
 
 func get_total_force() -> float:
 	return force_1 + force_2
@@ -204,10 +221,10 @@ func load_data_format(filename: String = "res://jeditextformat.txt") -> bool:
 		file = FileAccess.open(filename, FileAccess.READ)
 		if file == null:
 			print("ERROR: Data format file not found at: ", filename)
-			print("Using default 15 float format (60 bytes)")
-			# Use default format: 15 floats
-			data_size = 60
-			for i in range(15):
+			print("Using default 16 float format (64 bytes)")
+			# Use default format: 16 floats
+			data_size = 64
+			for i in range(16):
 				data_types.append(ord('f'))
 				data_labels.append("value_%d" % i)
 			return true
@@ -288,6 +305,10 @@ func connect_device(port: String, baud: int) -> void:
 		print("✓ HCComm: %s opened!" % port)
 		device_is_connected = true
 		_last_data_time = 0.0
+		device_runtime  = 0.0
+		device_hz       = 0.0
+		_hz_count       = 0
+		_hz_timer       = 0.0
 		device_connected.emit()
 	else:
 		push_error("✗ HCComm: failed to open %s" % port)
@@ -303,6 +324,9 @@ func _do_disconnect() -> void:
 		print("HCComm: %s closed." % _active_port)
 	device_is_connected = false
 	_last_data_time = 0.0
+	device_hz       = 0.0
+	_hz_count       = 0
+	_hz_timer       = 0.0
 	device_disconnected.emit()
 	manager = null
 	_active_port = ""

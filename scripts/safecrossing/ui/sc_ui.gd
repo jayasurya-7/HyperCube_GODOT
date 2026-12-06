@@ -14,8 +14,17 @@ extends CanvasLayer
 @onready var game_over_label = $GameOverBoard/ContentVBox/GameOverLabel
 @onready var final_score_label = $GameOverBoard/ContentVBox/FinalScoreLabel
 @onready var final_distance_label = $GameOverBoard/ContentVBox/FinalDistanceLabel
-@onready var restart_button = $GameOverBoard/ContentVBox/RestartButton
-@onready var menu_button = $GameOverBoard/ContentVBox/MenuButton
+@onready var go_pct_label:    Label         = $GameOverBoard/ContentVBox/PctLabel
+@onready var go_stat1_hbox:   HBoxContainer = $GameOverBoard/ContentVBox/Stat1HBox
+@onready var go_stat1_val:    Label         = $GameOverBoard/ContentVBox/Stat1HBox/ValueLabel
+@onready var go_stat2_hbox:   HBoxContainer = $GameOverBoard/ContentVBox/Stat2HBox
+@onready var go_stat2_val:    Label         = $GameOverBoard/ContentVBox/Stat2HBox/ValueLabel
+@onready var go_stat3_hbox:   HBoxContainer = $GameOverBoard/ContentVBox/Stat3HBox
+@onready var go_stat3_val:    Label         = $GameOverBoard/ContentVBox/Stat3HBox/ValueLabel
+@onready var go_btn_hbox:     HBoxContainer = $GameOverBoard/ContentVBox/BtnHBox
+@onready var restart_button = $GameOverBoard/ContentVBox/BtnHBox/RestartButton
+@onready var menu_button = $GameOverBoard/ContentVBox/BtnHBox/MenuButton
+@onready var go_unlock_lbl:   Label         = $GameOverBoard/ContentVBox/UnlockLabel
 @onready var success_popup = $SuccessPopup
 @onready var failure_popup = $FailurePopup
 @onready var time_up_popup = $TimeUpPopup
@@ -32,7 +41,6 @@ func _ready() -> void:
 	exit_button.visible = true
 	start_board.visible = true
 
-	# Hide labels not needed in this UI
 	distance_label.visible = false
 	speed_label.visible = false
 	phase_label.visible = false
@@ -126,15 +134,58 @@ func show_time_up_popup() -> void:
 	_popup_timer = _popup_duration
 
 func show_game_over(score: int = 0, targets: int = 0, successes: int = 0, failures: int = 0) -> void:
-	exit_button.visible = false
-	start_board.visible = false
-	game_over_board.visible = true
-	game_over_label.text = "GAME OVER!"
+	exit_button.visible          = false
+	start_board.visible          = false
+	game_over_board.visible      = true
+	game_over_label.visible      = false
+	final_score_label.visible    = false
+	final_distance_label.visible = false
 
-	var success_rate = (successes / float(targets) * 100.0) if targets > 0 else 0.0
-	final_score_label.text = "Score: %d | Success: %d/%d (%.1f%%)" % [score, successes, targets, success_rate]
-	final_distance_label.text = "Failures: %d" % failures
+	var pct       := (float(successes) / float(targets) * 100.0) if targets > 0 else 0.0
+	var final_col := _go_pct_color(pct)
+
+	go_stat1_val.text = "%d  /  %d" % [successes, targets]
+	go_stat2_val.text = str(score)
+	go_stat3_val.text = str(successes + failures)
+
+	var msg: String = Appdata.pending_unlock_msg
+	go_unlock_lbl.visible = msg != ""
+	if msg != "":
+		go_unlock_lbl.text = msg
+		go_unlock_lbl.self_modulate = Color(0.25, 1.0, 0.45, 1.0) if "🔓" in msg else Color(1.0, 0.7, 0.2, 1.0)
+		go_unlock_lbl.modulate.a = 0.0
+
+	go_pct_label.text        = "0%"
+	go_pct_label.modulate.a  = 0.0
+	go_stat1_hbox.modulate.a = 0.0
+	go_stat2_hbox.modulate.a = 0.0
+	go_stat3_hbox.modulate.a = 0.0
+	go_btn_hbox.modulate.a   = 0.0
+
+	var tw := create_tween()
+	tw.tween_property(go_pct_label, "modulate:a", 1.0, 0.3)
+	tw.tween_method(func(v: float):
+		go_pct_label.text = "%.0f%%" % v
+		go_pct_label.self_modulate = Color(0.3, 0.9, 1.0, 1.0).lerp(final_col, v / maxf(pct, 1.0))
+	, 0.0, pct, 2.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tw.tween_callback(func(): go_pct_label.self_modulate = final_col)
+	for hbox: HBoxContainer in [go_stat1_hbox, go_stat2_hbox, go_stat3_hbox]:
+		tw.tween_interval(0.1)
+		tw.tween_property(hbox, "modulate:a", 1.0, 0.3).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.2)
+	tw.tween_property(go_btn_hbox, "modulate:a", 1.0, 0.35).set_ease(Tween.EASE_OUT)
+	if msg != "":
+		tw.tween_interval(0.2)
+		tw.tween_property(go_unlock_lbl, "modulate:a", 1.0, 0.4).set_ease(Tween.EASE_OUT)
+
 	restart_button.grab_focus()
+
+
+func _go_pct_color(pct: float) -> Color:
+	if pct >= 75.0: return Color(0.2, 0.9, 0.3, 1.0)
+	if pct >= 50.0: return Color(1.0, 0.6, 0.1, 1.0)
+	return Color(1.0, 0.25, 0.25, 1.0)
+
 
 func _on_exit_pressed() -> void:
 	get_tree().paused = true

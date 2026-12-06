@@ -107,9 +107,10 @@ func _read_active_input() -> bool:
 	if mech.name == "PINCH":
 		var rom := mech.old_rom as PinchROM
 		if rom == null:
-			return HCcomm.button_7 == 0 or HCcomm.button_6 == 0
+			return HCcomm.button_7 == 0 or HCcomm.button_6 == 0 or HCcomm.button_8 == 0
 		return (rom.pinch1_done and HCcomm.button_7 == 0) or \
-			   (rom.pinch2_done and HCcomm.button_6 == 0)
+			   (rom.pinch2_done and HCcomm.button_6 == 0) or \
+			   (rom.pinch3_done and HCcomm.button_8 == 0)
 	if mech.name == "BUTTONS":
 		return HCcomm.button_1==0 or HCcomm.button_2==0 or HCcomm.button_3==0 \
 			   or HCcomm.button_4==0 or HCcomm.button_5==0
@@ -301,10 +302,12 @@ func _update_cloud(delta: float) -> void:
 				else HCcomm.get_total_force() < _rain_threshold
 			if released:
 				_waiting_release = false
-			else:
+			elif _is_pinch_mode():
+				# Pinch: lock cloud position until released
 				cloud_x = clamp(cloud_x, GameDefs.RainAndRise.PLAY_LEFT + GameDefs.RainAndRise.CLOUD_HALF_W, GameDefs.RainAndRise.PLAY_RIGHT - GameDefs.RainAndRise.CLOUD_HALF_W)
 				_cloud_sprite.position.x = cloud_x
 				return
+			# Handle/Grip: cloud moves freely — rain stays blocked below until released
 		else:
 			_waiting_release = false
 
@@ -322,7 +325,8 @@ func _update_cloud(delta: float) -> void:
 				squeezing = _game_state == GameState.MOVE and _highlighted >= 0 \
 					and absf(cloud_x - GameDefs.RainAndRise.SEED_XS[_highlighted]) <= GameDefs.RainAndRise.CLOUD_HALF_W + GameDefs.RainAndRise.SEED_HALF_W
 			else:
-				squeezing = HCcomm.get_total_force() >= _rain_threshold
+				# Rain only allowed once grip is released after previous target
+				squeezing = (not _waiting_release) and HCcomm.get_total_force() >= _rain_threshold
 	else:
 		if Input.is_action_pressed("ui_left"):
 			cloud_x -= GameDefs.RainAndRise.CLOUD_SPEED * delta
@@ -523,8 +527,8 @@ func _end_game() -> void:
 	ScAudioManager.stop_music()
 	ScAudioManager.play_gameover()
 	var expected: int = Appdata.selected_game.expected_targets if Appdata.selected_game != null else n_targets
-	var _card := Appdata.show_achievement(score, n_success, expected)
-	_card.finished.connect(func(): ui.show_game_over(score, n_success, n_targets, expected))
+	Appdata.show_achievement(score, n_success, expected)
+	ui.show_game_over(score, n_success, n_targets, expected)
 	print("🏁 RainAndRise Over | Score:%d | %d/%d watered (expected %d)" % [score, n_success, n_targets, expected])
 
 

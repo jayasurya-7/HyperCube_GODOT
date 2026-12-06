@@ -69,10 +69,14 @@ func _update_display() -> void:
 		return
 
 	if not HCcomm.device_is_connected:
-		status_label.text = "Device: NOT CONNECTED - Waiting on %s..." % AppData.COM_PORT
+		status_label.text = "Device: NOT CONNECTED - Waiting on %s..." % Appdata.COM_PORT
 		return
 
-	status_label.text = "Device: CONNECTED ✓"
+	var mins := int(HCcomm.device_runtime / 60.0)
+	var secs := int(HCcomm.device_runtime) % 60
+	status_label.text = "Device: CONNECTED ✓  |  Runtime: %02d:%02d  |  Device Hz: %.1f  |  App FPS: %d" % [
+		mins, secs, HCcomm.device_hz, Engine.get_frames_per_second()
+	]
 
 	# Update Forces
 	if force_data:
@@ -108,9 +112,10 @@ func _update_display() -> void:
 			"ON" if HCcomm.button_4 == 0 else "OFF",
 			"ON" if HCcomm.button_5 == 0 else "OFF"
 		]
-		button_text += "Button 6: %s | Button 7: %s" % [
+		button_text += "Button 6: %s | Button 7: %s | Button 8: %s" % [
 			"ON" if HCcomm.button_6 == 0 else "OFF",
-			"ON" if HCcomm.button_7 == 0 else "OFF"
+			"ON" if HCcomm.button_7 == 0 else "OFF",
+			"ON" if HCcomm.button_8 == 0 else "OFF"
 		]
 		buttons_data.text = button_text
 
