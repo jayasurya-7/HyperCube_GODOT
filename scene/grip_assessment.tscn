@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://daqibh5tqjbfl" path="res://assets/ui/Btn_V05.png" id="6_ipya4"]
 [ext_resource type="Texture2D" uid="uid://c7b54u1ko0m6u" path="res://assets/ui/Btn_V02.png" id="7_8b1d2"]
 [ext_resource type="Texture2D" uid="uid://n8eqx2nfw4dc" path="res://assets/ui/Btn_V06.png" id="8_eur14"]
-[ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="9_tfcxx"]
+[ext_resource type="FontFile" uid="uid://3p1l4qgo4t2" path="res://assets/fonts/Inter-VariableFont_opsz,wght.ttf" id="9_tfcxx"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_47fyv"]
 texture = ExtResource("5_34v5m")

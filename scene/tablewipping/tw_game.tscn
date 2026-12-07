@@ -14,7 +14,7 @@
 [ext_resource type="FontFile" uid="uid://cidseyt05ji0v" path="res://assets/fonts/CSBolgery-Regular_demo.otf" id="10_h8688"]
 [ext_resource type="FontFile" uid="uid://4jbflt44jpp6" path="res://assets/fonts/Grandstander-VariableFont_wght.ttf" id="11_48f0a"]
 [ext_resource type="Texture2D" uid="uid://dcvu4oconjgk2" path="res://assets/ui/Btn_V04.png" id="11_btnv04"]
-[ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="12_font"]
+[ext_resource type="FontFile" uid="uid://3p1l4qgo4t2" path="res://assets/fonts/Inter-VariableFont_opsz,wght.ttf" id="12_font"]
 
 [sub_resource type="StyleBoxFlat" id="WipeBarBg"]
 bg_color = Color(0.2, 0.2, 0.2, 0.8)

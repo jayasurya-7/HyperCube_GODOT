@@ -47,7 +47,7 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		if HCcomm and HCcomm.device_is_connected:
 			HCcomm.disconnect_device()
-		get_tree().quit()
+		Services.quit_app()   # releases the NeuroDash patient lock, then quits
 
 
 func initialize_connection(port: String = "") -> void:

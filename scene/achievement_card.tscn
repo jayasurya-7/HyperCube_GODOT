@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b7nttqjk1wdq7"]
 
 [ext_resource type="Script" uid="uid://w5uvow5lf1hf" path="res://scripts/achievement_card.gd" id="1_ac"]
-[ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="2_ac"]
+[ext_resource type="FontFile" uid="uid://3p1l4qgo4t2" path="res://assets/fonts/Inter-VariableFont_opsz,wght.ttf" id="2_ac"]
 
 [sub_resource type="StyleBoxFlat" id="CardStyle"]
 bg_color = Color(0.09, 0.08, 0.15, 1)

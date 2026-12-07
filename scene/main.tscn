@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://c2kvtt4ccy8at" path="res://assets/ui/Btn_V01.png" id="7_tqoya"]
 [ext_resource type="Texture2D" uid="uid://dhjydje5pkqw2" path="res://assets/ui/Btn_V13.png" id="9_smf0o"]
 [ext_resource type="Texture2D" uid="uid://c4uowtsac3i72" path="res://assets/ui/Btn_V18.png" id="10_tv8i1"]
-[ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="10_v2gmf"]
+[ext_resource type="FontFile" uid="uid://3p1l4qgo4t2" path="res://assets/fonts/Inter-VariableFont_opsz,wght.ttf" id="10_v2gmf"]
 [ext_resource type="Texture2D" uid="uid://bgsiklmlol3xo" path="res://sprites/hypercube_png3.png" id="12_jcbur"]
 [ext_resource type="Texture2D" uid="uid://d14kpuqb5hird" path="res://sprites/hypercube_png2.png" id="12_mswub"]
 [ext_resource type="Script" uid="uid://yqm3sfo6kequ" path="res://scripts/hypercube_animation_controller.gd" id="13_hypercube"]

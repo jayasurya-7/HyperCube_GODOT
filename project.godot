@@ -17,6 +17,9 @@ config/icon="uid://bgsiklmlol3xo"
 
 [autoload]
 
+Services="*res://scripts/services.gd"
+NeuroDash="*res://scripts/neurodash.gd"
+UiStyle="*res://scripts/ui_style.gd"
 Appdata="*uid://boav8wcd70qdt"
 HCcomm="*uid://hjb4ksmt7j23"
 AppDataTrial="*uid://cwearhumprl11"

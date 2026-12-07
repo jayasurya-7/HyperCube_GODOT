@@ -11,7 +11,7 @@
 [ext_resource type="FontFile" uid="uid://4jbflt44jpp6" path="res://assets/fonts/Grandstander-VariableFont_wght.ttf" id="8_505ib"]
 [ext_resource type="Texture2D" uid="uid://cui1ajpmfoeo8" path="res://assets/ui/Btn_V03.png" id="8_btn_exit_n"]
 [ext_resource type="Texture2D" uid="uid://dcvu4oconjgk2" path="res://assets/ui/Btn_V04.png" id="9_btn_exit_h"]
-[ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="10_font"]
+[ext_resource type="FontFile" uid="uid://3p1l4qgo4t2" path="res://assets/fonts/Inter-VariableFont_opsz,wght.ttf" id="10_font"]
 [ext_resource type="Script" uid="uid://k3avdbkiuxj1" path="res://scripts/juicer/TargetTimerControl.gd" id="11_timer_ctrl"]
 
 [sub_resource type="StyleBoxTexture" id="Juicer_ExitNormal"]

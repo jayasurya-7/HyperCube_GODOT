@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ca8b3v7p5hc5" path="res://scene/connect_status.tscn" id="2_gsel"]
 [ext_resource type="Texture2D" uid="uid://sal3ip0hwbsd" path="res://assets/ui/Window04.png" id="3_gsel"]
 [ext_resource type="Texture2D" uid="uid://vjdh8uil7u1n" path="res://assets/ui/Card X3.png" id="4_gsel"]
-[ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="5_gsel"]
+[ext_resource type="FontFile" uid="uid://3p1l4qgo4t2" path="res://assets/fonts/Inter-VariableFont_opsz,wght.ttf" id="5_gsel"]
 [ext_resource type="Texture2D" uid="uid://q4jwpvap3uwc" path="res://assets/ui/catchGameIcon.png" id="6_2hyne"]
 [ext_resource type="Texture2D" uid="uid://bmwg8y55461y8" path="res://assets/ui/Button13.png" id="6_gsel"]
 [ext_resource type="Texture2D" uid="uid://cn668kccj0k6y" path="res://assets/ui/Button08.png" id="7_gsel"]

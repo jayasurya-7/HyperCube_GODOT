@@ -67,7 +67,7 @@ func _setup_input_animations() -> void:
 			field.focus_exited.connect(func(): _on_input_focus(field, false))
 
 func _on_input_focus(field: TextEdit, is_focused: bool) -> void:
-	var target_color = Color(0.2, 0.8, 1, 0.2) if is_focused else Color(1, 1, 1, 0.1)
+	var target_color = Color(1, 1, 1, 0.25) if is_focused else Color(1, 1, 1, 0.1)
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_CUBIC)
 	tween.set_ease(Tween.EASE_OUT)
@@ -130,21 +130,21 @@ func _on_save_pressed() -> void:
 		return
 
 	if not Datamanager:
-		_animate_status_message("Datamanager not available", Color(1, 0.5, 0.5, 1))
+		_animate_status_message("Datamanager not available", Color(0.8, 0.58, 0.56, 1))
 		return
 
 	var hospital_id = hospital_id_input.text.strip_edges()
 
 	if Datamanager.user_exists(hospital_id):
-		_animate_status_message("User already exists!", Color(1, 0.5, 0.5, 1))
+		_animate_status_message("User already exists!", Color(0.8, 0.58, 0.56, 1))
 		return
 
 	if not Datamanager.create_file_structure(hospital_id):
-		_animate_status_message("Failed to create file structure", Color(1, 0.5, 0.5, 1))
+		_animate_status_message("Failed to create file structure", Color(0.8, 0.58, 0.56, 1))
 		return
 
 	if not Datamanager.create_session_file(hospital_id):
-		_animate_status_message("Failed to create session file", Color(1, 0.5, 0.5, 1))
+		_animate_status_message("Failed to create session file", Color(0.8, 0.58, 0.56, 1))
 		return
 
 	var config_data = {
@@ -157,14 +157,14 @@ func _on_save_pressed() -> void:
 	}
 
 	if not Datamanager.save_config(config_data):
-		_animate_status_message("Failed to save config", Color(1, 0.5, 0.5, 1))
+		_animate_status_message("Failed to save config", Color(0.8, 0.58, 0.56, 1))
 		return
 
 	if not Datamanager.user_exists(hospital_id):
-		_animate_status_message("Failed to load user", Color(1, 0.5, 0.5, 1))
+		_animate_status_message("Failed to load user", Color(0.8, 0.58, 0.56, 1))
 		return
 
-	_animate_status_message("✅ Registration successful! Redirecting...", Color(0.2, 1, 0.4, 1))
+	_animate_status_message("✅ Registration successful! Redirecting...", Color(0.6, 0.76, 0.64, 1))
 	_animate_scene_transition()
 	await get_tree().create_timer(0.3).timeout
 	get_tree().change_scene_to_file("res://scene/main.tscn")
@@ -176,19 +176,19 @@ func _on_back_pressed() -> void:
 
 func _validate_fields() -> bool:
 	if not hospital_id_input or hospital_id_input.text.strip_edges() == "":
-		_animate_status_message("⚠️ Hospital ID required", Color(1, 0.8, 0.2, 1))
+		_animate_status_message("⚠️ Hospital ID required", Color(0.82, 0.72, 0.5, 1))
 		return false
 
 	if not name_input or name_input.text.strip_edges() == "":
-		_animate_status_message("⚠️ Patient Name required", Color(1, 0.8, 0.2, 1))
+		_animate_status_message("⚠️ Patient Name required", Color(0.82, 0.72, 0.5, 1))
 		return false
 
 	if not location_input or location_input.text.strip_edges() == "":
-		_animate_status_message("⚠️ Location required", Color(1, 0.8, 0.2, 1))
+		_animate_status_message("⚠️ Location required", Color(0.82, 0.72, 0.5, 1))
 		return false
 
 	if not age_input or age_input.text.strip_edges() == "":
-		_animate_status_message("⚠️ Age required", Color(1, 0.8, 0.2, 1))
+		_animate_status_message("⚠️ Age required", Color(0.82, 0.72, 0.5, 1))
 		return false
 
 	return true

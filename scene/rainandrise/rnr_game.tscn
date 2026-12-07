@@ -15,7 +15,7 @@
 [ext_resource type="FontFile" uid="uid://4jbflt44jpp6" path="res://assets/fonts/Grandstander-VariableFont_wght.ttf" id="12_6ikg4"]
 [ext_resource type="Texture2D" uid="uid://cui1ajpmfoeo8" path="res://assets/ui/Btn_V03.png" id="12_btnv03"]
 [ext_resource type="Texture2D" uid="uid://dcvu4oconjgk2" path="res://assets/ui/Btn_V04.png" id="13_btnv04"]
-[ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="14_font"]
+[ext_resource type="FontFile" uid="uid://3p1l4qgo4t2" path="res://assets/fonts/Inter-VariableFont_opsz,wght.ttf" id="14_font"]
 
 [sub_resource type="StyleBoxTexture" id="RNR_ExitNormal"]
 texture = ExtResource("12_btnv03")

@@ -136,7 +136,8 @@ func stop_trial(n_targets: int, n_success: int, n_failure: int, played_duration:
 		expected_count
 	]
 
-	Datamanager.append_session_row(Appdata.user_data.hospital_id, session_row)
+	if Datamanager.append_session_row(Appdata.user_data.hospital_id, session_row):
+		Services.trial_ended()   # row is on disk: upload + renew patient lock (never blocks)
 
 	current_raw_filepath = ""
 	

@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c4rktbvp682kw" path="res://assets/catch_game/flowerpot.png" id="4_542qe"]
 [ext_resource type="Texture2D" uid="uid://mcbsm26ev7vj" path="res://assets/catch_game/jars.png" id="5_an5rh"]
 [ext_resource type="Texture2D" uid="uid://bhg845j6c6h4x" path="res://assets/catch_game/jar.png" id="6_tfmad"]
-[ext_resource type="FontFile" uid="uid://btw3w8gykgilf" path="res://assets/fonts/TiltNeon-Regular-VariableFont_XROT,YROT.ttf" id="10_1y2e5"]
+[ext_resource type="FontFile" uid="uid://3p1l4qgo4t2" path="res://assets/fonts/Inter-VariableFont_opsz,wght.ttf" id="10_1y2e5"]
 [ext_resource type="Texture2D" uid="uid://r31gwyaqt755" path="res://assets/catch_game/Scissors.png" id="10_paqr4"]
 [ext_resource type="Texture2D" uid="uid://wxmy8g4do5tf" path="res://assets/catch_game/bomb.png" id="11_hy7by"]
 [ext_resource type="Texture2D" uid="uid://du3kq8bamuiyb" path="res://assets/catch_game/knife.png" id="11_xy2n1"]

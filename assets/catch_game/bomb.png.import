@@ -3,15 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wxmy8g4do5tf"
-path="res://.godot/imported/bomb.png-a274822f068ef7dda3bcae98171848a7.ctex"
-metadata={
-"vram_texture": false
-}
+valid=false
 
 [deps]
 
 source_file="res://assets/catch_game/bomb.png"
-dest_files=["res://.godot/imported/bomb.png-a274822f068ef7dda3bcae98171848a7.ctex"]
 
 [params]
 
