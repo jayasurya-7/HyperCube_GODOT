@@ -53,8 +53,16 @@ func _ready() -> void:
 	var server_ui := Control.new()
 	server_ui.set_script(load("res://scripts/server_ui.gd"))
 	add_child(server_ui)
+	if hospital_id_input:
+		var suggest: PanelContainer = load("res://scripts/patient_suggest.gd").new()
+		suggest.setup(hospital_id_input)
+		add_child(suggest)
+		suggest.picked.connect(_on_patient_picked)
+		hospital_id_input.text_submitted.connect(func(_t):
+			suggest.hide()
+			if login_button and not login_button.disabled: _on_login_pressed())
 
-	if login_button:       login_button.disabled       = true
+	if login_button:      login_button.disabled       = true
 	if diagnostics_button: diagnostics_button.disabled = true
 	if _rescan_btn:       _rescan_btn.pressed.connect(_start_scan)
 	if _disc_btn:          _disc_btn.pressed.connect(func(): HCcomm.disconnect_device())
@@ -383,8 +391,10 @@ func _on_login_pressed() -> void:
 		_animate_message("Please enter Hospital ID")
 		return
 	if not Datamanager.user_exists(hospital_id):
-		_animate_message("User not found")
-		return
+		hospital_id = _create_assigned(hospital_id)
+		if hospital_id == "":
+			_animate_message("User not found")
+			return
 	# One laptop per patient: ask the NeuroDash server (fails open if unreachable or disabled).
 	if login_button: login_button.disabled = true
 	var verdict: Array = []
@@ -400,6 +410,31 @@ func _on_login_pressed() -> void:
 	_animate_scene_transition()
 	await get_tree().create_timer(0.3).timeout
 	get_tree().change_scene_to_file("res://scene/mechanism.tscn")
+
+
+## A suggestion was clicked: log in straight away.
+func _on_patient_picked(_id: String) -> void:
+	if login_button and not login_button.disabled:
+		_on_login_pressed()
+	else:
+		_animate_message("Connect the device to log in")
+
+
+## A patient already registered in NeuroDash but new to this computer: create the local
+## folder from the server's ID and affected side. Returns the ID, or "" if not assigned.
+func _create_assigned(id: String) -> String:
+	for patient in NeuroDash.assigned_patients():
+		if patient.id.to_lower() != id.to_lower():
+			continue
+		var created: bool = Datamanager.create_file_structure(patient.id) \
+			and Datamanager.create_session_file(patient.id) \
+			and Datamanager.save_config({
+				"DateTime": Datamanager.get_formatted_datetime(),
+				"HospitalID": patient.id,
+				"AffectedLimb": "Right" if patient.side.to_lower() == "right" else "Left",
+			})
+		return patient.id if created else ""
+	return ""
 
 
 func _on_diagnostics_pressed() -> void:

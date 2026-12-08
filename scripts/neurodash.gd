@@ -252,6 +252,7 @@ static func read_homer_ids(cfg: Dictionary) -> Array:
 	var file = FileAccess.open(path, FileAccess.READ)
 	var header = file.get_csv_line()
 	var column = Array(header).find("HomerID")
+	if column < 0: return [str(folder).trim_suffix("/").get_file()]   # HyperCube: folder = patient ID
 	while column >= 0 and not file.eof_reached():
 		var row = file.get_csv_line()
 		if row.size() > column and row[column] != "" and not found.has(row[column]): found.append(row[column])
@@ -338,13 +339,41 @@ static func send_file_task(cfg: Dictionary, path: String) -> Dictionary:
 	if reply.get("success", false): return {"ok": true, "message": path.get_file() + " sent."}
 	return {"ok": false, "message": "Server: " + str(reply.get("message", "unknown error"))}
 
+## The server finds the patient from a ":User:" line in sessions.csv and a HomerID column in
+## configdata.csv, as the other devices write them. HyperCube's own files have neither, so a copy
+## with them added is what gets sent. The files under data/ are not changed.
+static func server_copy(cfg: Dictionary, relative: String) -> String:
+	var folder = str(cfg.patient_dir).trim_suffix("/")
+	var source = folder.path_join(relative)
+	if not FileAccess.file_exists(source): return source
+	var id = folder.get_file()
+	var lines = FileAccess.get_file_as_string(source).replace("\r", "").split("\n", false)
+	var out = PackedStringArray()
+	if relative.get_file() == "configdata.csv":
+		for line in lines:
+			if line.begins_with(":"): continue
+			out.append(("HomerID," if out.is_empty() else id + ",") + line)
+	else:
+		var location = ""
+		for line in FileAccess.get_file_as_string(folder.path_join("configdata.csv")).split("\n"):
+			if line.begins_with(":Location:"): location = line.trim_prefix(":Location:").strip_edges()
+		out = PackedStringArray([":Location: " + location, ":Device: " + str(cfg.device), ":User: " + id])
+		out.append_array(lines)
+	var target = OS.get_user_data_dir().path_join("upload").path_join(relative.get_file())
+	DirAccess.make_dir_recursive_absolute(target.get_base_dir())
+	var file = FileAccess.open(target, FileAccess.WRITE)
+	if file == null: return source
+	file.store_string("\n".join(out) + "\n")
+	file.close()
+	return target
+
 static func upload_task(cfg: Dictionary) -> Dictionary:
 	var folder = str(cfg.patient_dir)
 	var lines: Array = []
 	var failed = 0
 	if folder != "":
 		for relative in ["sessions/sessions.csv", "configdata.csv"]:
-			var result = send_file_task(cfg, folder.path_join(relative))
+			var result = send_file_task(cfg, server_copy(cfg, relative))
 			lines.append(result.message)
 			if not result.ok: failed += 1
 	var assessments = send_new_assessments(cfg)
@@ -361,6 +390,8 @@ func upload_session() -> void:
 	run(func(): return upload_task(cfg), func(result):
 		uploading = false
 		set_status(("Uploaded. " if result.ok else "Upload problem. ") + result.message)
+		print(status)   # kept in the Godot log, so a refused upload can be traced
+
 		upload_finished.emit(result))
 
 # ---------------------------------------------------------------- finished assessments
