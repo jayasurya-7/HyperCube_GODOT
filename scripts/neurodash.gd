@@ -350,9 +350,21 @@ static func server_copy(cfg: Dictionary, relative: String) -> String:
 	var lines = FileAccess.get_file_as_string(source).replace("\r", "").split("\n", false)
 	var out = PackedStringArray()
 	if relative.get_file() == "configdata.csv":
+		# StartDate = DateTime, written once when the profile was created (first login for a
+		# NeuroDash patient). TrainingSide = AffectedLimb.
+		var date_column = -1
+		var side_column = -1
 		for line in lines:
 			if line.begins_with(":"): continue
-			out.append(("HomerID," if out.is_empty() else id + ",") + line)
+			var cells = line.split(",")
+			if out.is_empty():
+				date_column = cells.find("DateTime")
+				side_column = cells.find("AffectedLimb")
+				out.append("HomerID,StartDate,TrainingSide," + line)
+				continue
+			var start = cells[date_column] if date_column >= 0 and date_column < cells.size() else ""
+			var side = cells[side_column] if side_column >= 0 and side_column < cells.size() else ""
+			out.append(",".join(PackedStringArray([id, start, side, line])))
 	else:
 		var location = ""
 		for line in FileAccess.get_file_as_string(folder.path_join("configdata.csv")).split("\n"):
